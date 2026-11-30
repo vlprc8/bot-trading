@@ -38,6 +38,14 @@
       "date_entree": "2026-11-25",
       "prix_entree": 122.0,
       "stop": 111.98
+    },
+    {
+      "poche": "cassure",
+      "symbole": "AAPL",
+      "qte": 0.190081033,
+      "date_entree": "2026-11-30",
+      "prix_entree": 359.11,
+      "stop": 335.79
     }
   ],
   "ordres": [
@@ -87,18 +95,6 @@
       "montant": null,
       "atr": null,
       "raison": "stop de sécurité",
-      "date": "2026-11-30"
-    },
-    {
-      "id": "76272455-a729-4dd7-aa84-3e3220de96de",
-      "poche": "cassure",
-      "symbole": "AAPL",
-      "cote": "buy",
-      "genre": "achat",
-      "qte": null,
-      "montant": 68.27,
-      "atr": 7.772225231206091,
-      "raison": "signal d'entrée de cassure_courte",
       "date": "2026-11-30"
     }
   ],
