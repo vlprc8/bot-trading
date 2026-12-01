@@ -50,7 +50,7 @@
   ],
   "ordres": [
     {
-      "id": "24fe6944-5ddc-40e1-a0a7-64ba01897538",
+      "id": "41201546-4ba8-407d-82db-7966c2e0526e",
       "poche": "cassure",
       "symbole": "VZ",
       "cote": "sell",
@@ -59,10 +59,10 @@
       "montant": null,
       "atr": null,
       "raison": "stop de sécurité",
-      "date": "2026-11-30"
+      "date": "2026-12-01"
     },
     {
-      "id": "4a31b5c6-c454-49df-a32a-0eb171ea1a06",
+      "id": "afc8145d-62d4-4c46-9fdb-2294b6c81003",
       "poche": "cassure",
       "symbole": "ABBV",
       "cote": "sell",
@@ -71,10 +71,10 @@
       "montant": null,
       "atr": null,
       "raison": "stop de sécurité",
-      "date": "2026-11-30"
+      "date": "2026-12-01"
     },
     {
-      "id": "e5fe0279-0ea8-417d-94d4-5ce2e363febf",
+      "id": "139dd60b-0ff3-408d-8d24-347ad1638296",
       "poche": "cassure",
       "symbole": "WMT",
       "cote": "sell",
@@ -83,10 +83,10 @@
       "montant": null,
       "atr": null,
       "raison": "stop de sécurité",
-      "date": "2026-11-30"
+      "date": "2026-12-01"
     },
     {
-      "id": "69f497bb-fab7-44a2-ad48-70ad7c32c92e",
+      "id": "3e6e88b7-d832-4426-9248-3282bbfdd886",
       "poche": "cassure",
       "symbole": "DIS",
       "cote": "sell",
@@ -95,10 +95,22 @@
       "montant": null,
       "atr": null,
       "raison": "stop de sécurité",
-      "date": "2026-11-30"
+      "date": "2026-12-01"
+    },
+    {
+      "id": "cdeac186-87e1-447b-bee8-8a270c2ca1e6",
+      "poche": "cassure",
+      "symbole": "AAPL",
+      "cote": "sell",
+      "genre": "stop",
+      "qte": 0.190081033,
+      "montant": null,
+      "atr": null,
+      "raison": "stop de sécurité",
+      "date": "2026-12-01"
     }
   ],
-  "dernier_matin": "2026-11-30",
+  "dernier_matin": "2026-12-01",
   "dernier_soir": "2026-11-30",
   "propositions": [
     {
