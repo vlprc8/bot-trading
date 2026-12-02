@@ -1,6 +1,6 @@
 {
   "pause": false,
-  "decalage_telegram": 90854199,
+  "decalage_telegram": 90854203,
   "depart": {
     "date": "2026-11-12",
     "equity": 1000.0,
@@ -50,7 +50,31 @@
   ],
   "ordres": [
     {
-      "id": "41201546-4ba8-407d-82db-7966c2e0526e",
+      "id": "50be4e36-2a1a-4107-9465-fe0c4bedf9af",
+      "poche": "cassure",
+      "symbole": "ABBV",
+      "cote": "sell",
+      "genre": "vente",
+      "qte": 0.225936713,
+      "montant": null,
+      "atr": null,
+      "raison": "signal de sortie de cassure_courte",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "80ba30a2-e7a4-4ec8-a4b2-5f7e273ffdf7",
+      "poche": "cassure",
+      "symbole": "WMT",
+      "cote": "sell",
+      "genre": "vente",
+      "qte": 0.515481045,
+      "montant": null,
+      "atr": null,
+      "raison": "signal de sortie de cassure_courte",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "a0974541-f3cb-4503-aa80-01897242ba0f",
       "poche": "cassure",
       "symbole": "VZ",
       "cote": "sell",
@@ -59,34 +83,10 @@
       "montant": null,
       "atr": null,
       "raison": "stop de sécurité",
-      "date": "2026-12-01"
+      "date": "2026-12-02"
     },
     {
-      "id": "afc8145d-62d4-4c46-9fdb-2294b6c81003",
-      "poche": "cassure",
-      "symbole": "ABBV",
-      "cote": "sell",
-      "genre": "stop",
-      "qte": 0.225936713,
-      "montant": null,
-      "atr": null,
-      "raison": "stop de sécurité",
-      "date": "2026-12-01"
-    },
-    {
-      "id": "139dd60b-0ff3-408d-8d24-347ad1638296",
-      "poche": "cassure",
-      "symbole": "WMT",
-      "cote": "sell",
-      "genre": "stop",
-      "qte": 0.515481045,
-      "montant": null,
-      "atr": null,
-      "raison": "stop de sécurité",
-      "date": "2026-12-01"
-    },
-    {
-      "id": "3e6e88b7-d832-4426-9248-3282bbfdd886",
+      "id": "7a1c04b3-1b03-4dde-8c4f-c454daf0b4fd",
       "poche": "cassure",
       "symbole": "DIS",
       "cote": "sell",
@@ -95,10 +95,10 @@
       "montant": null,
       "atr": null,
       "raison": "stop de sécurité",
-      "date": "2026-12-01"
+      "date": "2026-12-02"
     },
     {
-      "id": "cdeac186-87e1-447b-bee8-8a270c2ca1e6",
+      "id": "c137a579-9812-44f0-b435-9ce28148e887",
       "poche": "cassure",
       "symbole": "AAPL",
       "cote": "sell",
@@ -107,10 +107,58 @@
       "montant": null,
       "atr": null,
       "raison": "stop de sécurité",
-      "date": "2026-12-01"
+      "date": "2026-12-02"
+    },
+    {
+      "id": "d8a59cc8-b892-4ced-8c97-2b6d7e2e69b8",
+      "poche": "cassure",
+      "symbole": "TSLA",
+      "cote": "buy",
+      "genre": "achat",
+      "qte": null,
+      "montant": 68.06,
+      "atr": 19.82356698172433,
+      "raison": "signal d'entrée de cassure_courte",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "7df1b837-dd9c-4e8c-bb7a-21f886a7db7f",
+      "poche": "cassure",
+      "symbole": "HON",
+      "cote": "buy",
+      "genre": "achat",
+      "qte": null,
+      "montant": 68.06,
+      "atr": 6.834078296877386,
+      "raison": "signal d'entrée de cassure_courte",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cca7c443-72eb-4766-8295-c55b9e514dc1",
+      "poche": "rebond",
+      "symbole": "KO",
+      "cote": "buy",
+      "genre": "achat",
+      "qte": null,
+      "montant": 66.06,
+      "atr": 1.814215651854869,
+      "raison": "signal d'entrée de rebond_court",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "f355306b-0433-4d23-8df8-83100dfe748b",
+      "poche": "rebond",
+      "symbole": "MSFT",
+      "cote": "buy",
+      "genre": "achat",
+      "qte": null,
+      "montant": 66.06,
+      "atr": 16.08818920031542,
+      "raison": "signal d'entrée de rebond_court",
+      "date": "2026-12-02"
     }
   ],
-  "dernier_matin": "2026-12-01",
+  "dernier_matin": "2026-12-02",
   "dernier_soir": "2026-11-30",
   "propositions": [
     {
@@ -570,6 +618,66 @@
       "statut": "acceptee",
       "texte": "🟢 [cassure] <b>Acheter 68,27 $ de AAPL (Apple Inc.)</b> (≈ 0,1904 action à ~358,54 $)\n   🛑 Stop de sécurité ~335,22 $ : -6,50 %, soit -4,44 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture sous son plus bas des 5 séances précédentes, ou au bout de 10 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1265 trades) : 41 % gagnants ; quand ça gagne +5,46 % (≈ +3,73 $), quand ça perd -3,22 % (≈ -2,20 $) ; durée moyenne 6,8 jours\n   🗓️ Prochains résultats trimestriels : 28/01/2027\n   📰 Dernières actus (en anglais) :\n      • 28/11 : <a href=\"https://www.finanzen.ch/nachrichten/aktien/chiles-fne-seeks-over-$80-mln-fine-against-apple-for-ios-abuse-1036806751\">Chile's Antitrust Authority Seeks Fine Against Apple</a>\n      • 28/11 : <a href=\"https://www.finanzen.ch/nachrichten/aktien/apple-may-consider-ceramic-design-for-20th-anniversary-iphone-1036806444\">Reports Suggest Apple Exploring Ceramic Components for 2027 iPhone</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
       "message_id": 82,
+      "test": false
+    },
+    {
+      "id": "1202-1",
+      "jour": "2026-12-02",
+      "genre": "achat",
+      "poche": "cassure",
+      "symbole": "TSLA",
+      "montant": 68.06,
+      "prix": 424.4599914550781,
+      "atr": 19.82356698172433,
+      "raison": "signal d'entrée de cassure_courte",
+      "statut": "acceptee",
+      "texte": "🟢 [cassure] <b>Acheter 68,06 $ de TSLA (Tesla, Inc.)</b> (≈ 0,1603 action à ~424,46 $)\n   🛑 Stop de sécurité ~364,99 $ : -14,01 %, soit -9,54 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture sous son plus bas des 5 séances précédentes, ou au bout de 10 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1265 trades) : 41 % gagnants ; quand ça gagne +5,46 % (≈ +3,72 $), quand ça perd -3,22 % (≈ -2,19 $) ; durée moyenne 6,8 jours\n   🗓️ Prochains résultats trimestriels : 27/01/2027\n   📰 Dernières actus (en anglais) :\n      • 01/12 : <a href=\"https://www.marketscreener.com/news/tesla-november-registrations-increase-in-france-sweden-denmark-fall-in-norway-ce7851dfda8df221\">Tesla November 2026 Vehicle Registrations Show Mixed Results in Europe</a>\n      • 30/11 : <a href=\"https://www.moomoo.com/hans/news/post/1006143099/tesla-price-target-raised-to-520-00-share-from-400\">CLSA Raises Tesla Price Target to $520</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
+      "message_id": 88,
+      "test": false
+    },
+    {
+      "id": "1202-2",
+      "jour": "2026-12-02",
+      "genre": "achat",
+      "poche": "cassure",
+      "symbole": "HON",
+      "montant": 68.06,
+      "prix": 233.86000061035156,
+      "atr": 6.834078296877386,
+      "raison": "signal d'entrée de cassure_courte",
+      "statut": "acceptee",
+      "texte": "🟢 [cassure] <b>Acheter 68,06 $ de HON (Honeywell Technologies)</b> (≈ 0,291 action à ~233,86 $)\n   🛑 Stop de sécurité ~213,36 $ : -8,77 %, soit -5,97 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture sous son plus bas des 5 séances précédentes, ou au bout de 10 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1265 trades) : 41 % gagnants ; quand ça gagne +5,46 % (≈ +3,72 $), quand ça perd -3,22 % (≈ -2,19 $) ; durée moyenne 6,8 jours\n   🗓️ Prochains résultats trimestriels : 28/01/2027\n   📰 Dernières actus (en anglais) :\n      • 30/11 : <a href=\"https://www.businesswire.com/newsroom\">Honeywell Technologies Appoints Udit Batra to Board of Directors</a>\n      • 27/11 : <a href=\"https://technologymagazine.com/news/cognitive-ai-buildings-infrastructure-tech-by-honeywell\">Honeywell Executive Discusses Pure-Play Automation and AI Strategy</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
+      "message_id": 89,
+      "test": false
+    },
+    {
+      "id": "1202-3",
+      "jour": "2026-12-02",
+      "genre": "achat",
+      "poche": "rebond",
+      "symbole": "KO",
+      "montant": 66.06,
+      "prix": 93.9800033569336,
+      "atr": 1.814215651854869,
+      "raison": "signal d'entrée de rebond_court",
+      "statut": "acceptee",
+      "texte": "🟢 [rebond] <b>Acheter 66,06 $ de KO (Coca-Cola Company (The))</b> (≈ 0,7029 action à ~93,98 $)\n   🛑 Stop de sécurité ~88,54 $ : -5,79 %, soit -3,82 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture au-dessus de sa moyenne 5 jours, ou au bout de 5 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1777 trades) : 60 % gagnants ; quand ça gagne +2,12 % (≈ +1,40 $), quand ça perd -3,00 % (≈ -1,98 $) ; durée moyenne 3,2 jours\n   🗓️ Prochains résultats trimestriels : 09/02/2027\n   📰 Dernières actus (en anglais) :\n      • 02/12 : <a href=\"https://www.abnewswire.com/pressreleases/hardvogue-introduces-intelligent-colorchanging-iml-technology-in-landmark-case-study-with-global-beverage-leader_852301.html\">Coca-Cola Collaborates on Intelligent Color-Changing Packaging Technology</a>\n      • 01/12 : <a href=\"https://www.moomoo.com/hans/news/post/1006258926\">Investor Michael Burry Discloses Short Position in The Coca-Cola Company</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
+      "message_id": 90,
+      "test": false
+    },
+    {
+      "id": "1202-4",
+      "jour": "2026-12-02",
+      "genre": "achat",
+      "poche": "rebond",
+      "symbole": "MSFT",
+      "montant": 66.06,
+      "prix": 475.4599914550781,
+      "atr": 16.08818920031542,
+      "raison": "signal d'entrée de rebond_court",
+      "statut": "acceptee",
+      "texte": "🟢 [rebond] <b>Acheter 66,06 $ de MSFT (Microsoft)</b> (≈ 0,1389 action à ~475,46 $)\n   🛑 Stop de sécurité ~427,20 $ : -10,15 %, soit -6,71 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture au-dessus de sa moyenne 5 jours, ou au bout de 5 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1777 trades) : 60 % gagnants ; quand ça gagne +2,12 % (≈ +1,40 $), quand ça perd -3,00 % (≈ -1,98 $) ; durée moyenne 3,2 jours\n   🗓️ Prochains résultats trimestriels : 27/01/2027\n   📰 Dernières actus (en anglais) :\n      • 02/12 : <a href=\"https://newsfilter.io/articles/microsoft-outlook-outage-could-cost-nearly-500-million-in-lost-revenue-exec-says-6fcee5e1523f5ebe995a9ae275dee276\">Microsoft Confirms Financial Impact and SLA Credits for November Outlook Outage</a>\n      • 02/12 : <a href=\"https://newsfilter.io/articles/microsoft-outlook-outage-could-cost-nearly-500-million-in-lost-revenue-exec-says-6fcee5e1523f5ebe995a9ae275dee276\">Microsoft to Issue SLA Credits Following November Outlook Outage</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
+      "message_id": 91,
       "test": false
     }
   ]
