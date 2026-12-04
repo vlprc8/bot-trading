@@ -56,82 +56,9 @@
       "stop": 427.34
     }
   ],
-  "ordres": [
-    {
-      "id": "d4cf751f-5c6d-4e6e-91a5-bce7643b03bd",
-      "poche": "cassure",
-      "symbole": "VZ",
-      "cote": "sell",
-      "genre": "stop",
-      "qte": 1.437052631,
-      "montant": null,
-      "atr": null,
-      "raison": "stop de sécurité",
-      "date": "2026-12-04"
-    },
-    {
-      "id": "2bf4a076-24da-444e-8cb5-5ad3892fb518",
-      "poche": "cassure",
-      "symbole": "DIS",
-      "cote": "sell",
-      "genre": "stop",
-      "qte": 0.559508196,
-      "montant": null,
-      "atr": null,
-      "raison": "stop de sécurité",
-      "date": "2026-12-04"
-    },
-    {
-      "id": "94956629-2df6-4256-a874-28baa966b4eb",
-      "poche": "cassure",
-      "symbole": "TSLA",
-      "cote": "sell",
-      "genre": "stop",
-      "qte": 0.161919718,
-      "montant": null,
-      "atr": null,
-      "raison": "stop de sécurité",
-      "date": "2026-12-04"
-    },
-    {
-      "id": "cd359867-b429-46fd-a2d6-ed5a6f4d63ce",
-      "poche": "cassure",
-      "symbole": "HON",
-      "cote": "sell",
-      "genre": "stop",
-      "qte": 0.291048287,
-      "montant": null,
-      "atr": null,
-      "raison": "stop de sécurité",
-      "date": "2026-12-04"
-    },
-    {
-      "id": "7e763db9-88f2-4b68-8c96-6d75f5cd714f",
-      "poche": "rebond",
-      "symbole": "KO",
-      "cote": "sell",
-      "genre": "stop",
-      "qte": 0.697834125,
-      "montant": null,
-      "atr": null,
-      "raison": "stop de sécurité",
-      "date": "2026-12-04"
-    },
-    {
-      "id": "ad3f2113-05d8-435f-a05a-0e5728e9afae",
-      "poche": "rebond",
-      "symbole": "MSFT",
-      "cote": "sell",
-      "genre": "stop",
-      "qte": 0.138877207,
-      "montant": null,
-      "atr": null,
-      "raison": "stop de sécurité",
-      "date": "2026-12-04"
-    }
-  ],
+  "ordres": [],
   "dernier_matin": "2026-12-04",
-  "dernier_soir": "2026-11-30",
+  "dernier_soir": "2026-12-04",
   "propositions": [
     {
       "id": "1111-1",
