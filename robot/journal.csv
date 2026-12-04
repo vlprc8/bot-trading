@@ -14,3 +14,4 @@ date_sortie,poche,symbole,qte,date_entree,prix_entree,prix_sortie,pnl,rendement,
 2026-11-27,cassure,COST,0.062034,2026-11-12,1096.01,1086.94,-0.56,-0.00828,durée max atteinte (10 séances)
 2026-12-02,cassure,ABBV,0.225937,2026-11-25,302.12,286.47,-3.54,-0.0518,signal de sortie de cassure_courte
 2026-12-02,cassure,WMT,0.515481,2026-11-25,132.42,127.16,-2.71,-0.03972,signal de sortie de cassure_courte
+2026-12-03,cassure,AAPL,0.190081,2026-11-30,359.11,348.54,-2.01,-0.02943,signal de sortie de cassure_courte
