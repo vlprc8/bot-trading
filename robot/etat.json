@@ -692,7 +692,7 @@
       "prix": 274.6700134277344,
       "atr": 8.490717206682477,
       "raison": "signal d'entrée de cassure_courte",
-      "statut": "en_attente",
+      "statut": "expiree",
       "texte": "🟢 [cassure] <b>Acheter 67,82 $ de IBM (International Business Machines)</b> (≈ 0,2469 action à ~274,67 $)\n   🛑 Stop de sécurité ~249,20 $ : -9,27 %, soit -6,29 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture sous son plus bas des 5 séances précédentes, ou au bout de 10 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1265 trades) : 41 % gagnants ; quand ça gagne +5,46 % (≈ +3,70 $), quand ça perd -3,22 % (≈ -2,18 $) ; durée moyenne 6,8 jours\n   🗓️ Prochains résultats trimestriels : 27/01/2027\n   📰 Dernières actus (en anglais) :\n      • 03/12 : <a href=\"https://www.prnewswire.com/news-releases/ibm-ceo-urges-immediate-action-on-post-quantum-security-points-to-technology-and-expertise-available-today-302957248.html\">IBM CEO Calls for Immediate Action on Post-Quantum Security</a>\n      • 02/12 : <a href=\"https://www.prnewswire.com/news-releases/ifi-ranks-sp-100-companies-by-global-patent-holdings-302954716.html\">IFI CLAIMS Patent Services Releases 2026 S&amp;P 100 Patent Rankings</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
       "message_id": 97,
       "test": false
@@ -707,7 +707,7 @@
       "prix": 346.8500061035156,
       "atr": 7.289999825613839,
       "raison": "signal d'entrée de rebond_court",
-      "statut": "en_attente",
+      "statut": "expiree",
       "texte": "🟢 [rebond] <b>Acheter 65,83 $ de AAPL (Apple Inc.)</b> (≈ 0,1898 action à ~346,85 $)\n   🛑 Stop de sécurité ~324,98 $ : -6,31 %, soit -4,15 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture au-dessus de sa moyenne 5 jours, ou au bout de 5 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1777 trades) : 60 % gagnants ; quand ça gagne +2,12 % (≈ +1,40 $), quand ça perd -3,00 % (≈ -1,97 $) ; durée moyenne 3,2 jours\n   🗓️ Prochains résultats trimestriels : 28/01/2027\n   📰 Dernières actus (en anglais) :\n      • 03/12 : <a href=\"https://www.barchart.com/press-releases/9120501/apple-reveals-the-winners-of-the-2026-app-store-awards\">Apple Announces Winners of the 2026 App Store Awards</a>\n      • 03/12 : <a href=\"https://glenbrook.com/payments-news/all-payments-news/\">Apple Denied Appeal in Apple Pay Antitrust Class Action</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
       "message_id": 98,
       "test": false
@@ -722,7 +722,7 @@
       "prix": 126.04000091552734,
       "atr": 2.8042869567871094,
       "raison": "signal d'entrée de rebond_court",
-      "statut": "en_attente",
+      "statut": "expiree",
       "texte": "🟢 [rebond] <b>Acheter 65,83 $ de WMT (Walmart)</b> (≈ 0,5223 action à ~126,04 $)\n   🛑 Stop de sécurité ~117,63 $ : -6,67 %, soit -4,39 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture au-dessus de sa moyenne 5 jours, ou au bout de 5 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1777 trades) : 60 % gagnants ; quand ça gagne +2,12 % (≈ +1,40 $), quand ça perd -3,00 % (≈ -1,97 $) ; durée moyenne 3,2 jours\n   🗓️ Prochains résultats trimestriels : 18/02/2027\n   📰 Dernières actus (en anglais) :\n      • 03/12 : <a href=\"https://www.pymnts.com/personnel/2026/walmarts-flipkart-names-blackrock-vet-rohit-bhagat-ceo/\">Flipkart Appoints Rohit Bhagat as Group CEO and Executive Chair</a>\n      • 03/12 : <a href=\"https://www.newswire.ca/news-releases/the-walmart-foundation-and-walmart-canada-complete-20-million-usd-opportunity-commitment-across-canada-871152696.html\">Walmart Canada and Walmart Foundation Complete $20 Million Opportunity Commitment</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
       "message_id": 99,
       "test": false
