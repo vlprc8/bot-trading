@@ -56,8 +56,81 @@
       "stop": 427.34
     }
   ],
-  "ordres": [],
-  "dernier_matin": "2026-12-04",
+  "ordres": [
+    {
+      "id": "cb4851c9-4c65-404b-b200-0af65d9ffc44",
+      "poche": "rebond",
+      "symbole": "KO",
+      "cote": "sell",
+      "genre": "vente",
+      "qte": 0.697834125,
+      "montant": null,
+      "atr": null,
+      "raison": "signal de sortie de rebond_court",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "cdc186b5-9297-48cb-b4e4-cf56f4d86cb4",
+      "poche": "cassure",
+      "symbole": "VZ",
+      "cote": "sell",
+      "genre": "stop",
+      "qte": 1.437052631,
+      "montant": null,
+      "atr": null,
+      "raison": "stop de sécurité",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "8d4b4231-933e-4fc9-a03b-91d9337e3404",
+      "poche": "cassure",
+      "symbole": "DIS",
+      "cote": "sell",
+      "genre": "stop",
+      "qte": 0.559508196,
+      "montant": null,
+      "atr": null,
+      "raison": "stop de sécurité",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "b82bb585-ceca-48c1-8fbf-265bf86d8296",
+      "poche": "cassure",
+      "symbole": "TSLA",
+      "cote": "sell",
+      "genre": "stop",
+      "qte": 0.161919718,
+      "montant": null,
+      "atr": null,
+      "raison": "stop de sécurité",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "eba954b1-ef56-4a2b-b4b3-c6781c3db653",
+      "poche": "cassure",
+      "symbole": "HON",
+      "cote": "sell",
+      "genre": "stop",
+      "qte": 0.291048287,
+      "montant": null,
+      "atr": null,
+      "raison": "stop de sécurité",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "8cc34739-f420-4b74-b98e-a6567bab046e",
+      "poche": "rebond",
+      "symbole": "MSFT",
+      "cote": "sell",
+      "genre": "stop",
+      "qte": 0.138877207,
+      "montant": null,
+      "atr": null,
+      "raison": "stop de sécurité",
+      "date": "2026-12-07"
+    }
+  ],
+  "dernier_matin": "2026-12-07",
   "dernier_soir": "2026-12-04",
   "propositions": [
     {
@@ -652,6 +725,36 @@
       "statut": "expiree",
       "texte": "🟢 [rebond] <b>Acheter 65,83 $ de WMT (Walmart)</b> (≈ 0,5223 action à ~126,04 $)\n   🛑 Stop de sécurité ~117,63 $ : -6,67 %, soit -4,39 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture au-dessus de sa moyenne 5 jours, ou au bout de 5 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1777 trades) : 60 % gagnants ; quand ça gagne +2,12 % (≈ +1,40 $), quand ça perd -3,00 % (≈ -1,97 $) ; durée moyenne 3,2 jours\n   🗓️ Prochains résultats trimestriels : 18/02/2027\n   📰 Dernières actus (en anglais) :\n      • 03/12 : <a href=\"https://www.pymnts.com/personnel/2026/walmarts-flipkart-names-blackrock-vet-rohit-bhagat-ceo/\">Flipkart Appoints Rohit Bhagat as Group CEO and Executive Chair</a>\n      • 03/12 : <a href=\"https://www.newswire.ca/news-releases/the-walmart-foundation-and-walmart-canada-complete-20-million-usd-opportunity-commitment-across-canada-871152696.html\">Walmart Canada and Walmart Foundation Complete $20 Million Opportunity Commitment</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
       "message_id": 99,
+      "test": false
+    },
+    {
+      "id": "1207-1",
+      "jour": "2026-12-07",
+      "genre": "achat",
+      "poche": "cassure",
+      "symbole": "MCD",
+      "montant": 67.7,
+      "prix": 284.6400146484375,
+      "atr": 5.746950633190364,
+      "raison": "signal d'entrée de cassure_courte",
+      "statut": "en_attente",
+      "texte": "🟢 [cassure] <b>Acheter 67,70 $ de MCD (McDonald's)</b> (≈ 0,2378 action à ~284,64 $)\n   🛑 Stop de sécurité ~267,40 $ : -6,06 %, soit -4,10 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture sous son plus bas des 5 séances précédentes, ou au bout de 10 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1265 trades) : 41 % gagnants ; quand ça gagne +5,46 % (≈ +3,70 $), quand ça perd -3,22 % (≈ -2,18 $) ; durée moyenne 6,8 jours\n   🗓️ Prochains résultats trimestriels : 11/02/2027\n   📰 Dernières actus (en anglais) :\n      • 06/12 : <a href=\"https://www.moomoo.com/stock/MCD-US?chain_id=Name1K9-3FXPhg.1lau8g0&amp;global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A64%2C%22f%22%3A%22www.moomoo.com%2Fcommunity%2Fprofile%2Fmoney-9898-101621046%2Fpost%2Fall%22%7D\">U.S. House of Representatives Passes American Franchise Act</a>\n      • 02/12 : <a href=\"https://www.marketscreener.com/news/tigress-financial-cuts-mcdonald-s-price-target-to-360-from-390-maintains-buy-rating-ce7851dcdf8ef221\">Tigress Financial Adjusts McDonald's Price Target</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
+      "message_id": 102,
+      "test": false
+    },
+    {
+      "id": "1207-2",
+      "jour": "2026-12-07",
+      "genre": "achat",
+      "poche": "rebond",
+      "symbole": "AAPL",
+      "montant": 65.71,
+      "prix": 345.8699951171875,
+      "atr": 7.340002877371652,
+      "raison": "signal d'entrée de rebond_court",
+      "statut": "en_attente",
+      "texte": "🟢 [rebond] <b>Acheter 65,71 $ de AAPL (Apple Inc.)</b> (≈ 0,19 action à ~345,87 $)\n   🛑 Stop de sécurité ~323,85 $ : -6,37 %, soit -4,18 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture au-dessus de sa moyenne 5 jours, ou au bout de 5 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1777 trades) : 60 % gagnants ; quand ça gagne +2,12 % (≈ +1,39 $), quand ça perd -3,00 % (≈ -1,97 $) ; durée moyenne 3,2 jours\n   🗓️ Prochains résultats trimestriels : 28/01/2027\n   📰 Dernières actus (en anglais) :\n      • 05/12 : <a href=\"https://www.nasdaq.com/articles/apple-says-over-400000-apps-are-optimized-iphone-duo\">Apple Announces 400,000 Apps Optimized for iPhone Duo</a>\n      • 04/12 : <a href=\"https://www.finanzen.at/nachrichten/aktien/apple-iphone-18-18e-rumored-to-share-a20-chipset-and-9gb-ram-1036826056\">Apple Reportedly Delays iPhone 18 Production Amid Rising Costs</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
+      "message_id": 103,
       "test": false
     }
   ]
