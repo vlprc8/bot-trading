@@ -727,7 +727,7 @@
       "prix": 110.63999938964844,
       "atr": 4.212857927594866,
       "raison": "signal d'entrée de cassure_courte",
-      "statut": "en_attente",
+      "statut": "expiree",
       "texte": "🟢 [cassure] <b>Acheter 67,38 $ de CSCO (Cisco)</b> (≈ 0,609 action à ~110,64 $)\n   🛑 Stop de sécurité ~98,00 $ : -11,42 %, soit -7,70 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture sous son plus bas des 5 séances précédentes, ou au bout de 10 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1265 trades) : 41 % gagnants ; quand ça gagne +5,46 % (≈ +3,68 $), quand ça perd -3,22 % (≈ -2,17 $) ; durée moyenne 6,8 jours\n   🗓️ Prochains résultats trimestriels : 10/02/2027\n   📰 Dernières actus (en anglais) :\n      • 07/12 : <a href=\"https://blogs.cisco.com/industrial-iot/built-for-whats-next-the-customers-transforming-industry\">Cisco Announces Industrial Transformation Award Winners</a>\n      • 03/12 : <a href=\"https://www.barchart.com/story/news/9108709/cisco-layoffs-what-to-know-about-csco-stock-amid-a-fresh-wave-of-job-cuts\">Cisco Announces Additional Workforce Reductions</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
       "message_id": 107,
       "test": false
@@ -742,7 +742,7 @@
       "prix": 176.77000427246094,
       "atr": 2.581426348005022,
       "raison": "signal d'entrée de cassure_courte",
-      "statut": "en_attente",
+      "statut": "expiree",
       "texte": "🟢 [cassure] <b>Acheter 67,38 $ de PG (Procter & Gamble)</b> (≈ 0,3812 action à ~176,77 $)\n   🛑 Stop de sécurité ~169,03 $ : -4,38 %, soit -2,95 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture sous son plus bas des 5 séances précédentes, ou au bout de 10 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1265 trades) : 41 % gagnants ; quand ça gagne +5,46 % (≈ +3,68 $), quand ça perd -3,22 % (≈ -2,17 $) ; durée moyenne 6,8 jours\n   🗓️ Prochains résultats trimestriels : 22/01/2027\n   📰 Dernières actus (en anglais) :\n      • 07/12 : <a href=\"https://www.marketscreener.com/news/rbc-raises-price-target-on-procter-gamble-to-195-from-181-keeps-outperform-rating-ce7851d3db80fe23\">RBC Capital Markets Raises Price Target on The Procter &amp; Gamble Company</a>\n      • 04/12 : <a href=\"https://www.quantisnow.com/insight/sec-form-11-k-filed-by-procter-gamble-company-6816983\">Procter &amp; Gamble Files SEC Form 11-K for Employee Savings Plan</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
       "message_id": 108,
       "test": false
