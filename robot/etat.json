@@ -30,41 +30,9 @@
       "date_entree": "2026-12-02",
       "prix_entree": 233.81,
       "stop": 213.31
-    },
-    {
-      "poche": "rebond",
-      "symbole": "MSFT",
-      "qte": 0.138877207,
-      "date_entree": "2026-12-02",
-      "prix_entree": 475.6,
-      "stop": 427.34
     }
   ],
   "ordres": [
-    {
-      "id": "b4463489-b724-44b0-b898-6454695a5f16",
-      "poche": "rebond",
-      "symbole": "MSFT",
-      "cote": "sell",
-      "genre": "vente",
-      "qte": 0.138877207,
-      "montant": null,
-      "atr": null,
-      "raison": "signal de sortie de rebond_court",
-      "date": "2026-12-09"
-    },
-    {
-      "id": "e08b36b8-b2d3-4309-b852-c2924ce48e75",
-      "poche": "cassure",
-      "symbole": "VZ",
-      "cote": "sell",
-      "genre": "stop",
-      "qte": 1.437052631,
-      "montant": null,
-      "atr": null,
-      "raison": "stop de sécurité",
-      "date": "2026-12-09"
-    },
     {
       "id": "190e6542-81ea-47c2-9487-2fba07decee9",
       "poche": "cassure",
@@ -91,7 +59,7 @@
     }
   ],
   "dernier_matin": "2026-12-09",
-  "dernier_soir": "2026-12-08",
+  "dernier_soir": "2026-12-09",
   "propositions": [
     {
       "id": "1111-1",
@@ -757,7 +725,7 @@
       "prix": 117.01000213623047,
       "atr": 4.617858341761997,
       "raison": "signal d'entrée de cassure_courte",
-      "statut": "en_attente",
+      "statut": "expiree",
       "texte": "🟢 [cassure] <b>Acheter 67,53 $ de CSCO (Cisco)</b> (≈ 0,5771 action à ~117,01 $)\n   🛑 Stop de sécurité ~103,16 $ : -11,84 %, soit -7,99 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture sous son plus bas des 5 séances précédentes, ou au bout de 10 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1265 trades) : 41 % gagnants ; quand ça gagne +5,46 % (≈ +3,69 $), quand ça perd -3,22 % (≈ -2,17 $) ; durée moyenne 6,8 jours\n   🗓️ Prochains résultats trimestriels : 10/02/2027\n   📰 Dernières actus (en anglais) :\n      • 09/12 : <a href=\"https://www.fidelity.com/news/article/technology/202612081000BIZWIRE_USPR_____20261208_BW938448\">Comcast Business Recognized as Cisco Global Service Provider Partner of the Year</a>\n      • 08/12 : <a href=\"https://www.globenewswire.com/news-release/2026/12/08/3417302/0/en/presidio-earns-cisco-secure-ai-infrastructure-specialization-validated-by-independent-audit.html\">Presidio Earns Cisco Secure AI Infrastructure Specialization</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
       "message_id": 111,
       "test": false
@@ -772,7 +740,7 @@
       "prix": 286.19000244140625,
       "atr": 10.130000523158483,
       "raison": "signal d'entrée de cassure_courte",
-      "statut": "en_attente",
+      "statut": "expiree",
       "texte": "🟢 [cassure] <b>Acheter 67,53 $ de IBM (International Business Machines)</b> (≈ 0,236 action à ~286,19 $)\n   🛑 Stop de sécurité ~255,80 $ : -10,62 %, soit -7,17 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture sous son plus bas des 5 séances précédentes, ou au bout de 10 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1265 trades) : 41 % gagnants ; quand ça gagne +5,46 % (≈ +3,69 $), quand ça perd -3,22 % (≈ -2,17 $) ; durée moyenne 6,8 jours\n   🗓️ Prochains résultats trimestriels : 27/01/2027\n   📰 Dernières actus (en anglais) :\n      • 08/12 : <a href=\"https://www.morningstar.com/news/marketwatch/2026120847/ibms-stock-is-sitting-in-the-sweet-spot-of-washingtons-cybersecurity-overhaul-analysts-say\">Bank of America Raises IBM Price Target Amid Postquantum Security Push</a>\n      • 07/12 : <a href=\"https://www.newswire.ca/news-releases/ibm-report-five-trends-for-2027-put-ai-costs-cybersecurity-business-risk-and-quantum-computing-in-the-spotlight-863929173.html\">IBM Institute for Business Value Releases \"5 Trends for 2027\" Report</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
       "message_id": 112,
       "test": false
@@ -787,7 +755,7 @@
       "prix": 108.55000305175781,
       "atr": 2.649285452706473,
       "raison": "signal d'entrée de rebond_court",
-      "statut": "en_attente",
+      "statut": "expiree",
       "texte": "🟢 [rebond] <b>Acheter 65,55 $ de SBUX (Starbucks)</b> (≈ 0,6039 action à ~108,55 $)\n   🛑 Stop de sécurité ~100,60 $ : -7,32 %, soit -4,80 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture au-dessus de sa moyenne 5 jours, ou au bout de 5 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1777 trades) : 60 % gagnants ; quand ça gagne +2,12 % (≈ +1,39 $), quand ça perd -3,00 % (≈ -1,97 $) ; durée moyenne 3,2 jours\n   🗓️ Prochains résultats trimestriels : 27/01/2027\n   📰 Dernières actus (en anglais) :\n      • 09/12 : <a href=\"https://www.prnewswire.com/news-releases/20-global-corporations-extend-investment-in-closed-loop-partners-catalytic-capital--private-credit-strategy-and-unlock-additional-capital-focused-on-building-the-circular-economy-302959884.html\">Starbucks Extends Investment in Closed Loop Partners' Catalytic Capital &amp; Private Credit Strategy</a>\n      • 05/12 : <a href=\"https://www.moomoo.com/hans/news/post/1006720396/starbucks-sees-boost-from-store-remodels-market-talk\">Starbucks Reports Positive Sales Trends Following Store Remodels</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
       "message_id": 113,
       "test": false
@@ -802,7 +770,7 @@
       "prix": 230.36000061035156,
       "atr": 6.19428471156529,
       "raison": "signal d'entrée de rebond_court",
-      "statut": "en_attente",
+      "statut": "expiree",
       "texte": "🟢 [rebond] <b>Acheter 65,55 $ de LOW (Lowe's)</b> (≈ 0,2846 action à ~230,36 $)\n   🛑 Stop de sécurité ~211,78 $ : -8,07 %, soit -5,29 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture au-dessus de sa moyenne 5 jours, ou au bout de 5 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1777 trades) : 60 % gagnants ; quand ça gagne +2,12 % (≈ +1,39 $), quand ça perd -3,00 % (≈ -1,97 $) ; durée moyenne 3,2 jours\n   🗓️ Prochains résultats trimestriels : 24/02/2027\n   📰 Dernières actus (en anglais) :\n      • 08/12 : <a href=\"https://www.marketscreener.com/news/stifel-adjusts-price-target-on-lowe-s-companies-to-200-from-190-ce7850dada89f022\">Stifel Adjusts Price Target on Lowe's Companies</a>\n      • 02/12 : <a href=\"https://mechanical-hub.com/on-former-air-force-base-in-texas-a-blueprint-for-closing-the-skilled-trades-workforce-gap/\">Lowe's Foundation Hosts Regional Convening for Skilled Trades Coalition</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
       "message_id": 114,
       "test": false
