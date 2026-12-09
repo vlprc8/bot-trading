@@ -40,58 +40,9 @@
       "stop": 427.34
     }
   ],
-  "ordres": [
-    {
-      "id": "8ec52f89-ee5d-4c4d-bcfd-36aeeac5c277",
-      "poche": "cassure",
-      "symbole": "VZ",
-      "cote": "sell",
-      "genre": "stop",
-      "qte": 1.437052631,
-      "montant": null,
-      "atr": null,
-      "raison": "stop de sécurité",
-      "date": "2026-12-08"
-    },
-    {
-      "id": "ad92a683-e3dd-4d97-89eb-5670fa5eb326",
-      "poche": "cassure",
-      "symbole": "DIS",
-      "cote": "sell",
-      "genre": "stop",
-      "qte": 0.559508196,
-      "montant": null,
-      "atr": null,
-      "raison": "stop de sécurité",
-      "date": "2026-12-08"
-    },
-    {
-      "id": "7bfa00ac-bd56-45af-8632-10a9f7746402",
-      "poche": "cassure",
-      "symbole": "HON",
-      "cote": "sell",
-      "genre": "stop",
-      "qte": 0.291048287,
-      "montant": null,
-      "atr": null,
-      "raison": "stop de sécurité",
-      "date": "2026-12-08"
-    },
-    {
-      "id": "73027e01-74dc-4d6e-ac43-df85a588fbf6",
-      "poche": "rebond",
-      "symbole": "MSFT",
-      "cote": "sell",
-      "genre": "stop",
-      "qte": 0.138877207,
-      "montant": null,
-      "atr": null,
-      "raison": "stop de sécurité",
-      "date": "2026-12-08"
-    }
-  ],
+  "ordres": [],
   "dernier_matin": "2026-12-08",
-  "dernier_soir": "2026-12-07",
+  "dernier_soir": "2026-12-08",
   "propositions": [
     {
       "id": "1111-1",
