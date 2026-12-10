@@ -9,54 +9,46 @@
   "positions": [
     {
       "poche": "cassure",
-      "symbole": "VZ",
-      "qte": 1.437052631,
-      "date_entree": "2026-11-25",
-      "prix_entree": 47.5,
-      "stop": 44.59
-    },
-    {
-      "poche": "cassure",
-      "symbole": "DIS",
-      "qte": 0.559508196,
-      "date_entree": "2026-11-25",
-      "prix_entree": 122.0,
-      "stop": 111.98
-    },
-    {
-      "poche": "cassure",
       "symbole": "HON",
       "qte": 0.291048287,
       "date_entree": "2026-12-02",
       "prix_entree": 233.81,
       "stop": 213.31
+    },
+    {
+      "poche": "rebond",
+      "symbole": "SBUX",
+      "qte": 0.612601664,
+      "date_entree": "2026-12-10",
+      "prix_entree": 106.97,
+      "stop": 99.09
+    },
+    {
+      "poche": "cassure",
+      "symbole": "GE",
+      "qte": 0.197507751,
+      "date_entree": "2026-12-10",
+      "prix_entree": 341.86,
+      "stop": 312.65
+    },
+    {
+      "poche": "cassure",
+      "symbole": "CSCO",
+      "qte": 0.563794255,
+      "date_entree": "2026-12-10",
+      "prix_entree": 119.76,
+      "stop": 105.75
+    },
+    {
+      "poche": "cassure",
+      "symbole": "V",
+      "qte": 0.155250511,
+      "date_entree": "2026-12-10",
+      "prix_entree": 434.91,
+      "stop": 409.66
     }
   ],
   "ordres": [
-    {
-      "id": "bd6b520c-fcda-46ac-b049-4c794953ae27",
-      "poche": "cassure",
-      "symbole": "VZ",
-      "cote": "sell",
-      "genre": "vente",
-      "qte": 1.437052631,
-      "montant": null,
-      "atr": null,
-      "raison": "durée max atteinte (10 séances)",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "a7af655a-f95b-4447-a657-1079df702032",
-      "poche": "cassure",
-      "symbole": "DIS",
-      "cote": "sell",
-      "genre": "vente",
-      "qte": 0.559508196,
-      "montant": null,
-      "atr": null,
-      "raison": "durée max atteinte (10 séances)",
-      "date": "2026-12-10"
-    },
     {
       "id": "ef16bf5d-9d49-4785-9545-0041af6908ed",
       "poche": "cassure",
@@ -67,54 +59,6 @@
       "montant": null,
       "atr": null,
       "raison": "stop de sécurité",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "942875d5-1508-4196-b660-4e83abc62075",
-      "poche": "rebond",
-      "symbole": "SBUX",
-      "cote": "buy",
-      "genre": "achat",
-      "qte": null,
-      "montant": 65.54,
-      "atr": 2.627142769949777,
-      "raison": "signal d'entrée de rebond_court",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "bfba21fd-60d7-4a72-bdcd-390a0f094d4f",
-      "poche": "cassure",
-      "symbole": "V",
-      "cote": "buy",
-      "genre": "achat",
-      "qte": null,
-      "montant": 67.53,
-      "atr": 8.416429792131696,
-      "raison": "signal d'entrée de cassure_courte",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "8843ec08-c89d-4ef7-b600-f3618956c747",
-      "poche": "cassure",
-      "symbole": "GE",
-      "cote": "buy",
-      "genre": "achat",
-      "qte": null,
-      "montant": 67.53,
-      "atr": 9.736437116350446,
-      "raison": "signal d'entrée de cassure_courte",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "396b474a-f573-407e-bf7f-8d83f04887d0",
-      "poche": "cassure",
-      "symbole": "CSCO",
-      "cote": "buy",
-      "genre": "achat",
-      "qte": null,
-      "montant": 67.53,
-      "atr": 4.668572562081473,
-      "raison": "signal d'entrée de cassure_courte",
       "date": "2026-12-10"
     }
   ],

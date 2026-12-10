@@ -18,3 +18,5 @@ date_sortie,poche,symbole,qte,date_entree,prix_entree,prix_sortie,pnl,rendement,
 2026-12-07,rebond,KO,0.697834,2026-12-02,94.65,96.68,1.42,0.02145,signal de sortie de rebond_court
 2026-12-07,cassure,TSLA,0.16192,2026-12-02,420.27,360.768,-9.63,-0.14158,stop de sécurité touché
 2026-12-09,rebond,MSFT,0.138877,2026-12-02,475.6,466.41,-1.28,-0.01932,signal de sortie de rebond_court
+2026-12-10,cassure,DIS,0.559508,2026-11-25,122.0,132.43,5.84,0.08549,durée max atteinte (10 séances)
+2026-12-10,cassure,VZ,1.437053,2026-11-25,47.5,48.42,1.32,0.01937,durée max atteinte (10 séances)
