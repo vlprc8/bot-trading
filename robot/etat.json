@@ -1,6 +1,6 @@
 {
   "pause": false,
-  "decalage_telegram": 90854203,
+  "decalage_telegram": 90854207,
   "depart": {
     "date": "2026-11-12",
     "equity": 1000.0,
@@ -34,19 +34,31 @@
   ],
   "ordres": [
     {
-      "id": "190e6542-81ea-47c2-9487-2fba07decee9",
+      "id": "bd6b520c-fcda-46ac-b049-4c794953ae27",
+      "poche": "cassure",
+      "symbole": "VZ",
+      "cote": "sell",
+      "genre": "vente",
+      "qte": 1.437052631,
+      "montant": null,
+      "atr": null,
+      "raison": "durée max atteinte (10 séances)",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "a7af655a-f95b-4447-a657-1079df702032",
       "poche": "cassure",
       "symbole": "DIS",
       "cote": "sell",
-      "genre": "stop",
+      "genre": "vente",
       "qte": 0.559508196,
       "montant": null,
       "atr": null,
-      "raison": "stop de sécurité",
-      "date": "2026-12-09"
+      "raison": "durée max atteinte (10 séances)",
+      "date": "2026-12-10"
     },
     {
-      "id": "1d00083b-8da2-49c3-848b-60a8314ec985",
+      "id": "ef16bf5d-9d49-4785-9545-0041af6908ed",
       "poche": "cassure",
       "symbole": "HON",
       "cote": "sell",
@@ -55,10 +67,58 @@
       "montant": null,
       "atr": null,
       "raison": "stop de sécurité",
-      "date": "2026-12-09"
+      "date": "2026-12-10"
+    },
+    {
+      "id": "942875d5-1508-4196-b660-4e83abc62075",
+      "poche": "rebond",
+      "symbole": "SBUX",
+      "cote": "buy",
+      "genre": "achat",
+      "qte": null,
+      "montant": 65.54,
+      "atr": 2.627142769949777,
+      "raison": "signal d'entrée de rebond_court",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "bfba21fd-60d7-4a72-bdcd-390a0f094d4f",
+      "poche": "cassure",
+      "symbole": "V",
+      "cote": "buy",
+      "genre": "achat",
+      "qte": null,
+      "montant": 67.53,
+      "atr": 8.416429792131696,
+      "raison": "signal d'entrée de cassure_courte",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "8843ec08-c89d-4ef7-b600-f3618956c747",
+      "poche": "cassure",
+      "symbole": "GE",
+      "cote": "buy",
+      "genre": "achat",
+      "qte": null,
+      "montant": 67.53,
+      "atr": 9.736437116350446,
+      "raison": "signal d'entrée de cassure_courte",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "396b474a-f573-407e-bf7f-8d83f04887d0",
+      "poche": "cassure",
+      "symbole": "CSCO",
+      "cote": "buy",
+      "genre": "achat",
+      "qte": null,
+      "montant": 67.53,
+      "atr": 4.668572562081473,
+      "raison": "signal d'entrée de cassure_courte",
+      "date": "2026-12-10"
     }
   ],
-  "dernier_matin": "2026-12-09",
+  "dernier_matin": "2026-12-10",
   "dernier_soir": "2026-12-09",
   "propositions": [
     {
@@ -773,6 +833,66 @@
       "statut": "expiree",
       "texte": "🟢 [rebond] <b>Acheter 65,55 $ de LOW (Lowe's)</b> (≈ 0,2846 action à ~230,36 $)\n   🛑 Stop de sécurité ~211,78 $ : -8,07 %, soit -5,29 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture au-dessus de sa moyenne 5 jours, ou au bout de 5 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1777 trades) : 60 % gagnants ; quand ça gagne +2,12 % (≈ +1,39 $), quand ça perd -3,00 % (≈ -1,97 $) ; durée moyenne 3,2 jours\n   🗓️ Prochains résultats trimestriels : 24/02/2027\n   📰 Dernières actus (en anglais) :\n      • 08/12 : <a href=\"https://www.marketscreener.com/news/stifel-adjusts-price-target-on-lowe-s-companies-to-200-from-190-ce7850dada89f022\">Stifel Adjusts Price Target on Lowe's Companies</a>\n      • 02/12 : <a href=\"https://mechanical-hub.com/on-former-air-force-base-in-texas-a-blueprint-for-closing-the-skilled-trades-workforce-gap/\">Lowe's Foundation Hosts Regional Convening for Skilled Trades Coalition</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
       "message_id": 114,
+      "test": false
+    },
+    {
+      "id": "1210-1",
+      "jour": "2026-12-10",
+      "genre": "achat",
+      "poche": "cassure",
+      "symbole": "CSCO",
+      "montant": 67.53,
+      "prix": 120.56999969482422,
+      "atr": 4.668572562081473,
+      "raison": "signal d'entrée de cassure_courte",
+      "statut": "acceptee",
+      "texte": "🟢 [cassure] <b>Acheter 67,53 $ de CSCO (Cisco)</b> (≈ 0,5601 action à ~120,57 $)\n   🛑 Stop de sécurité ~106,56 $ : -11,62 %, soit -7,85 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture sous son plus bas des 5 séances précédentes, ou au bout de 10 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1265 trades) : 41 % gagnants ; quand ça gagne +5,46 % (≈ +3,69 $), quand ça perd -3,22 % (≈ -2,17 $) ; durée moyenne 6,8 jours\n   🗓️ Prochains résultats trimestriels : 10/02/2027\n   📰 Dernières actus (en anglais) :\n      • 09/12 : <a href=\"https://www.businessquest.co.ke/airtel-africacisco-connects-infrastructure-which-drive-economies/\">Airtel Africa and Cisco Announce Strategic IoT Partnership</a>\n      • 09/12 : <a href=\"https://www.fidelity.com/news/article/technology/202612081000BIZWIRE_USPR_____20261208_BW938448\">Comcast Business Recognized as Cisco Global Service Provider Partner of the Year</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
+      "message_id": 117,
+      "test": false
+    },
+    {
+      "id": "1210-2",
+      "jour": "2026-12-10",
+      "genre": "achat",
+      "poche": "cassure",
+      "symbole": "GE",
+      "montant": 67.53,
+      "prix": 346.1199951171875,
+      "atr": 9.736437116350446,
+      "raison": "signal d'entrée de cassure_courte",
+      "statut": "acceptee",
+      "texte": "🟢 [cassure] <b>Acheter 67,53 $ de GE (GE Aerospace)</b> (≈ 0,1951 action à ~346,12 $)\n   🛑 Stop de sécurité ~316,91 $ : -8,44 %, soit -5,70 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture sous son plus bas des 5 séances précédentes, ou au bout de 10 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1265 trades) : 41 % gagnants ; quand ça gagne +5,46 % (≈ +3,69 $), quand ça perd -3,22 % (≈ -2,17 $) ; durée moyenne 6,8 jours\n   🗓️ Prochains résultats trimestriels : 21/01/2027\n   📰 Dernières actus (en anglais) :\n      • 09/12 : <a href=\"https://www.moomoo.com/news/post/1007134606/intensive-contract-signings-in-civil-aircraft-industry-chain-at-zhuhai\">GE Aerospace Signs Multiple Engine Procurement and Maintenance Agreements at Zhuhai Airshow</a>\n      • 09/12 : <a href=\"https://www.quantisnow.com/insight/evercore-isi-initiated-coverage-on-ge-aerospace-with-a-new-6821852\">Evercore ISI Initiates Coverage of GE Aerospace</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
+      "message_id": 118,
+      "test": false
+    },
+    {
+      "id": "1210-3",
+      "jour": "2026-12-10",
+      "genre": "achat",
+      "poche": "cassure",
+      "symbole": "V",
+      "montant": 67.53,
+      "prix": 439.7200012207031,
+      "atr": 8.416429792131696,
+      "raison": "signal d'entrée de cassure_courte",
+      "statut": "acceptee",
+      "texte": "🟢 [cassure] <b>Acheter 67,53 $ de V (Visa Inc.)</b> (≈ 0,1536 action à ~439,72 $)\n   🛑 Stop de sécurité ~414,47 $ : -5,74 %, soit -3,88 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture sous son plus bas des 5 séances précédentes, ou au bout de 10 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1265 trades) : 41 % gagnants ; quand ça gagne +5,46 % (≈ +3,69 $), quand ça perd -3,22 % (≈ -2,17 $) ; durée moyenne 6,8 jours\n   🗓️ Prochains résultats trimestriels : 26/01/2027\n   📰 Dernières actus (en anglais) :\n      • 09/12 : <a href=\"https://www.fidelity.com/news/article/default/202612091100BIZWIRE_USPR_____20261209_BW974918\">Visa Partners with Karta to Launch Visa Infinite Card for Affluent Consumers</a>\n      • 09/12 : <a href=\"https://www.thehubnews.net/archives/693809\">Visa Partners with HopeGoo for Travel Benefits in Hong Kong and Macau</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
+      "message_id": 119,
+      "test": false
+    },
+    {
+      "id": "1210-4",
+      "jour": "2026-12-10",
+      "genre": "achat",
+      "poche": "rebond",
+      "symbole": "SBUX",
+      "montant": 65.54,
+      "prix": 108.08000183105469,
+      "atr": 2.627142769949777,
+      "raison": "signal d'entrée de rebond_court",
+      "statut": "acceptee",
+      "texte": "🟢 [rebond] <b>Acheter 65,54 $ de SBUX (Starbucks)</b> (≈ 0,6064 action à ~108,08 $)\n   🛑 Stop de sécurité ~100,20 $ : -7,29 %, soit -4,78 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture au-dessus de sa moyenne 5 jours, ou au bout de 5 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1777 trades) : 60 % gagnants ; quand ça gagne +2,12 % (≈ +1,39 $), quand ça perd -3,00 % (≈ -1,97 $) ; durée moyenne 3,2 jours\n   🗓️ Prochains résultats trimestriels : 27/01/2027\n   📰 Dernières actus (en anglais) :\n      • 09/12 : <a href=\"https://www.fidelity.com/news/article/technology/202612091315BIZWIRE_USPR_____20261209_BW691279\">Rivian Announces In-Vehicle Starbucks Integration</a>\n      • 09/12 : <a href=\"https://www.koreaherald.com/article/10964642\">Starbucks Korea Labor Union Criticizes Shinsegae Group Over Spending Priorities</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
+      "message_id": 120,
       "test": false
     }
   ]
