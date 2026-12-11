@@ -8,14 +8,6 @@
   },
   "positions": [
     {
-      "poche": "cassure",
-      "symbole": "HON",
-      "qte": 0.291048287,
-      "date_entree": "2026-12-02",
-      "prix_entree": 233.81,
-      "stop": 213.31
-    },
-    {
       "poche": "rebond",
       "symbole": "SBUX",
       "qte": 0.612601664,
@@ -48,70 +40,9 @@
       "stop": 409.66
     }
   ],
-  "ordres": [
-    {
-      "id": "361bbff7-ce52-403b-b99d-6281d648a215",
-      "poche": "cassure",
-      "symbole": "HON",
-      "cote": "sell",
-      "genre": "vente",
-      "qte": 0.291048287,
-      "montant": null,
-      "atr": null,
-      "raison": "signal de sortie de cassure_courte",
-      "date": "2026-12-11"
-    },
-    {
-      "id": "bd2bf167-7c05-456c-bade-c8f610b718a5",
-      "poche": "rebond",
-      "symbole": "SBUX",
-      "cote": "sell",
-      "genre": "stop",
-      "qte": 0.612601664,
-      "montant": null,
-      "atr": null,
-      "raison": "stop de sécurité",
-      "date": "2026-12-11"
-    },
-    {
-      "id": "d176b56d-70c1-43af-8729-221089f057a8",
-      "poche": "cassure",
-      "symbole": "GE",
-      "cote": "sell",
-      "genre": "stop",
-      "qte": 0.197507751,
-      "montant": null,
-      "atr": null,
-      "raison": "stop de sécurité",
-      "date": "2026-12-11"
-    },
-    {
-      "id": "14be1975-8a53-46e5-b828-78241f4a63d9",
-      "poche": "cassure",
-      "symbole": "CSCO",
-      "cote": "sell",
-      "genre": "stop",
-      "qte": 0.563794255,
-      "montant": null,
-      "atr": null,
-      "raison": "stop de sécurité",
-      "date": "2026-12-11"
-    },
-    {
-      "id": "f50457dc-2528-40db-b9d4-8ef509bab53d",
-      "poche": "cassure",
-      "symbole": "V",
-      "cote": "sell",
-      "genre": "stop",
-      "qte": 0.155250511,
-      "montant": null,
-      "atr": null,
-      "raison": "stop de sécurité",
-      "date": "2026-12-11"
-    }
-  ],
+  "ordres": [],
   "dernier_matin": "2026-12-11",
-  "dernier_soir": "2026-12-10",
+  "dernier_soir": "2026-12-11",
   "propositions": [
     {
       "id": "1111-1",
@@ -897,7 +828,7 @@
       "prix": 257.19000244140625,
       "atr": 6.052744072038357,
       "raison": "signal d'entrée de rebond_court",
-      "statut": "en_attente",
+      "statut": "expiree",
       "texte": "🟢 [rebond] <b>Acheter 64,90 $ de JNJ (Johnson & Johnson)</b> (≈ 0,2523 action à ~257,19 $)\n   🛑 Stop de sécurité ~239,03 $ : -7,06 %, soit -4,58 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture au-dessus de sa moyenne 5 jours, ou au bout de 5 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1777 trades) : 60 % gagnants ; quand ça gagne +2,12 % (≈ +1,38 $), quand ça perd -3,00 % (≈ -1,95 $) ; durée moyenne 3,2 jours\n   🗓️ Prochains résultats trimestriels : 26/01/2027\n   📰 Dernières actus (en anglais) :\n      • 10/12 : <a href=\"https://www.morningstar.com/news/dow-jones/202612108681/johnson-johnson-unit-gets-fda-approval-for-blood-cancer-treatments\">Johnson &amp; Johnson Unit Gets FDA Approval For Blood Cancer Treatments</a>\n      • 10/12 : <a href=\"https://natlawreview.com/press-releases/johnson-johnson-participate-45th-annual-jp-morgan-healthcare-conference\">Johnson &amp; Johnson to Participate in 45th Annual J.P. Morgan Healthcare Conference</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
       "message_id": 125,
       "test": false
@@ -912,7 +843,7 @@
       "prix": 1066.3199462890625,
       "atr": 18.64219031988994,
       "raison": "signal d'entrée de rebond_court",
-      "statut": "en_attente",
+      "statut": "expiree",
       "texte": "🟢 [rebond] <b>Acheter 64,90 $ de COST (Costco)</b> (≈ 0,0609 action à ~1 066,32 $)\n   🛑 Stop de sécurité ~1 010,39 $ : -5,25 %, soit -3,40 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture au-dessus de sa moyenne 5 jours, ou au bout de 5 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1777 trades) : 60 % gagnants ; quand ça gagne +2,12 % (≈ +1,38 $), quand ça perd -3,00 % (≈ -1,95 $) ; durée moyenne 3,2 jours\n   📰 Dernières actus (en anglais) :\n      • 10/12 : <a href=\"https://www.globenewswire.com/news-release/2026/12/10/3419636/0/en/costco-wholesale-corporation-reports-first-quarter-fiscal-year-2027-operating-results.html\">Costco Wholesale Corporation Reports Fiscal 2027 First Quarter Operating Results</a>\n      • 10/12 : <a href=\"https://www.moomoo.com/stock/COST-US?chain_id=Name1K9-3FXPhg.1lhlfjg&amp;global_content=%7B%22promote_id%22%3A%22%22%2C%22sub_promote_id%22%3A64%2C%22subpromote_id%22%3A%22%22%2C%22f%22%3A%22www.moomoo.com%2Fcommunity%2Fprofile%2Ffrogoracletrading-72897422%22%7D\">Costco Wholesale Corporation Scheduled to Release First-Quarter Earnings</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
       "message_id": 126,
       "test": false
@@ -927,7 +858,7 @@
       "prix": 210.0800018310547,
       "atr": 3.8214285714285716,
       "raison": "signal d'entrée de rebond_court",
-      "statut": "en_attente",
+      "statut": "expiree",
       "texte": "🟢 [rebond] <b>Acheter 64,90 $ de CVX (Chevron Corporation)</b> (≈ 0,3089 action à ~210,08 $)\n   🛑 Stop de sécurité ~198,62 $ : -5,46 %, soit -3,54 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture au-dessus de sa moyenne 5 jours, ou au bout de 5 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1777 trades) : 60 % gagnants ; quand ça gagne +2,12 % (≈ +1,38 $), quand ça perd -3,00 % (≈ -1,95 $) ; durée moyenne 3,2 jours\n   🗓️ Prochains résultats trimestriels : 29/01/2027\n   📰 Dernières actus (en anglais) :\n      • 10/12 : <a href=\"https://www.businesswire.com/newsroom/industry/energy\">Chevron Announces Refreshed Delo® Heavy-Duty Engine Oil Lineup</a>\n      • 09/12 : <a href=\"https://www.moomoo.com/news/post/1007087105/sintana-energy-kicks-off-second-seismic-campaign-at-flagship-asset\">Chevron Commences Second 3D Seismic Campaign Offshore Uruguay</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
       "message_id": 127,
       "test": false
@@ -942,7 +873,7 @@
       "prix": 1369.97998046875,
       "atr": 38.019295828683035,
       "raison": "signal d'entrée de rebond_court",
-      "statut": "en_attente",
+      "statut": "expiree",
       "texte": "🟢 [rebond] <b>Acheter 64,90 $ de LLY (Lilly (Eli))</b> (≈ 0,0474 action à ~1 369,98 $)\n   🛑 Stop de sécurité ~1 255,92 $ : -8,33 %, soit -5,40 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture au-dessus de sa moyenne 5 jours, ou au bout de 5 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1777 trades) : 60 % gagnants ; quand ça gagne +2,12 % (≈ +1,38 $), quand ça perd -3,00 % (≈ -1,95 $) ; durée moyenne 3,2 jours\n   🗓️ Prochains résultats trimestriels : 03/02/2027\n   📰 Dernières actus (en anglais) :\n      • 10/12 : <a href=\"https://www.moomoo.com/news/post/1007277282/eli-lilly-price-target-raised-to-1100-00-share-from\">HSBC Raises Eli Lilly Price Target to $1,100</a>\n      • 09/12 : <a href=\"https://www.moomoo.com/news/post/1006979096/jpmorgan-adjusts-price-target-on-eli-lilly-and-company-to\">Analysts Adjust Price Targets for Eli Lilly and Company</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
       "message_id": 128,
       "test": false
