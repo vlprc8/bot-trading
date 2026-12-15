@@ -30,68 +30,11 @@
       "date_entree": "2026-12-10",
       "prix_entree": 119.76,
       "stop": 105.75
-    },
-    {
-      "poche": "cassure",
-      "symbole": "V",
-      "qte": 0.155250511,
-      "date_entree": "2026-12-10",
-      "prix_entree": 434.91,
-      "stop": 409.66
     }
   ],
-  "ordres": [
-    {
-      "id": "788eab3e-494f-4032-b11e-1e455b73f7ab",
-      "poche": "cassure",
-      "symbole": "V",
-      "cote": "sell",
-      "genre": "vente",
-      "qte": 0.155250511,
-      "montant": null,
-      "atr": null,
-      "raison": "signal de sortie de cassure_courte",
-      "date": "2026-12-14"
-    },
-    {
-      "id": "edf610f3-1400-45a1-9c05-a4baddb2dbbb",
-      "poche": "rebond",
-      "symbole": "SBUX",
-      "cote": "sell",
-      "genre": "stop",
-      "qte": 0.612601664,
-      "montant": null,
-      "atr": null,
-      "raison": "stop de sécurité",
-      "date": "2026-12-14"
-    },
-    {
-      "id": "7b89ac0b-c100-439f-b0be-52325c0054a4",
-      "poche": "cassure",
-      "symbole": "GE",
-      "cote": "sell",
-      "genre": "stop",
-      "qte": 0.197507751,
-      "montant": null,
-      "atr": null,
-      "raison": "stop de sécurité",
-      "date": "2026-12-14"
-    },
-    {
-      "id": "21277fa7-9275-4075-82e6-652f84843558",
-      "poche": "cassure",
-      "symbole": "CSCO",
-      "cote": "sell",
-      "genre": "stop",
-      "qte": 0.563794255,
-      "montant": null,
-      "atr": null,
-      "raison": "stop de sécurité",
-      "date": "2026-12-14"
-    }
-  ],
+  "ordres": [],
   "dernier_matin": "2026-12-14",
-  "dernier_soir": "2026-12-11",
+  "dernier_soir": "2026-12-14",
   "propositions": [
     {
       "id": "1117-1",
@@ -853,7 +796,7 @@
       "prix": 687.3400268554688,
       "atr": 27.22641863141741,
       "raison": "signal d'entrée de cassure_courte",
-      "statut": "en_attente",
+      "statut": "expiree",
       "texte": "🟢 [cassure] <b>Acheter 67,20 $ de META (Meta Platforms)</b> (≈ 0,0978 action à ~687,34 $)\n   🛑 Stop de sécurité ~605,66 $ : -11,88 %, soit -7,99 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture sous son plus bas des 5 séances précédentes, ou au bout de 10 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1265 trades) : 41 % gagnants ; quand ça gagne +5,46 % (≈ +3,67 $), quand ça perd -3,22 % (≈ -2,16 $) ; durée moyenne 6,8 jours\n   🗓️ Prochains résultats trimestriels : 27/01/2027\n   📰 Dernières actus (en anglais) :\n      • 13/12 : <a href=\"https://bigstocks.com/release/69843\">Meta Joins Tech Industry Lobbying Against Proposed AI Restrictions</a>\n      • 13/12 : <a href=\"https://www.radiofree.org/2026/12/13/meta-restricts-journalist-dilnawaz-pashas-facebook-instagram-accounts-in-india/\">Meta Restricts Journalist's Accounts in India</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
       "message_id": 131,
       "test": false
@@ -868,7 +811,7 @@
       "prix": 198.47000122070312,
       "atr": 4.379285539899554,
       "raison": "signal d'entrée de rebond_court",
-      "statut": "en_attente",
+      "statut": "expiree",
       "texte": "🟢 [rebond] <b>Acheter 65,22 $ de CVX (Chevron Corporation)</b> (≈ 0,3286 action à ~198,47 $)\n   🛑 Stop de sécurité ~185,33 $ : -6,62 %, soit -4,32 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture au-dessus de sa moyenne 5 jours, ou au bout de 5 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1777 trades) : 60 % gagnants ; quand ça gagne +2,12 % (≈ +1,38 $), quand ça perd -3,00 % (≈ -1,96 $) ; durée moyenne 3,2 jours\n   🗓️ Prochains résultats trimestriels : 29/01/2027\n   📰 Dernières actus (en anglais) :\n      • 11/12 : <a href=\"https://www.marketscreener.com/news/morgan-stanley-adjusts-price-target-on-chevron-to-223-from-230-ce7850d8de80fe24\">Morgan Stanley Adjusts Chevron Price Target to $223</a>\n      • 11/12 : <a href=\"https://www.marketscreener.com/news/chevron-buys-lukoil-s-stake-in-iraq-s-west-qurna-2-oilfield-ce7850d8de89f220\">Chevron Acquires Lukoil's Stake in Iraq's West Qurna 2 Oilfield</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
       "message_id": 132,
       "test": false
@@ -883,7 +826,7 @@
       "prix": 1048.8800048828125,
       "atr": 18.411604836931037,
       "raison": "signal d'entrée de rebond_court",
-      "statut": "en_attente",
+      "statut": "expiree",
       "texte": "🟢 [rebond] <b>Acheter 65,22 $ de COST (Costco)</b> (≈ 0,0622 action à ~1 048,88 $)\n   🛑 Stop de sécurité ~993,65 $ : -5,27 %, soit -3,43 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture au-dessus de sa moyenne 5 jours, ou au bout de 5 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1777 trades) : 60 % gagnants ; quand ça gagne +2,12 % (≈ +1,38 $), quand ça perd -3,00 % (≈ -1,96 $) ; durée moyenne 3,2 jours\n   🗓️ Prochains résultats trimestriels : 04/03/2027\n   📰 Dernières actus (en anglais) :\n      • 13/12 : <a href=\"https://www.moomoo.com/news/post/1007451450/a-quick-look-at-today-s-ratings-for-costco-costus\">Wall Street Analysts Update Ratings and Price Targets for Costco Wholesale Corporation</a>\n      • 11/12 : <a href=\"https://www.marketscreener.com/news/citigroup-adjusts-price-target-on-costco-wholesale-to-1-120-from-1-020-ce7850d8de81f321\">Analysts Adjust Price Targets for Costco Wholesale</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
       "message_id": 133,
       "test": false
@@ -898,7 +841,7 @@
       "prix": 560.719970703125,
       "atr": 8.181418282645089,
       "raison": "signal d'entrée de rebond_court",
-      "statut": "en_attente",
+      "statut": "expiree",
       "texte": "🟢 [rebond] <b>Acheter 65,22 $ de BRK-B (Berkshire Hathaway)</b> (≈ 0,1163 action à ~560,72 $)\n   🛑 Stop de sécurité ~536,18 $ : -4,38 %, soit -2,85 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture au-dessus de sa moyenne 5 jours, ou au bout de 5 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1777 trades) : 60 % gagnants ; quand ça gagne +2,12 % (≈ +1,38 $), quand ça perd -3,00 % (≈ -1,96 $) ; durée moyenne 3,2 jours\n   🗓️ Prochains résultats trimestriels : 01/03/2027\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
       "message_id": 134,
       "test": false
@@ -913,7 +856,7 @@
       "prix": 27.81999969482422,
       "atr": 0.606428827558245,
       "raison": "signal d'entrée de rebond_court",
-      "statut": "en_attente",
+      "statut": "expiree",
       "texte": "🟢 [rebond] <b>Acheter 65,22 $ de PFE (Pfizer)</b> (≈ 2,3444 action à ~27,82 $)\n   🛑 Stop de sécurité ~26,00 $ : -6,54 %, soit -4,27 $ au pire au prix du stop\n   🚪 Sortie prévue : dès que le cours clôture au-dessus de sa moyenne 5 jours, ou au bout de 5 séances\n   📈 Si elle monte fort en séance (+10 %, +15 %, +20 %, +30 %), je te demande si tu veux vendre\n   📊 Historique 2019-2026 (1777 trades) : 60 % gagnants ; quand ça gagne +2,12 % (≈ +1,38 $), quand ça perd -3,00 % (≈ -1,96 $) ; durée moyenne 3,2 jours\n   🗓️ Prochains résultats trimestriels : 02/02/2027\n   📰 Dernières actus (en anglais) :\n      • 13/12 : <a href=\"https://www.businesswire.com/newsroom\">Pfizer Announces Positive Phase 3 Results for ELREXFIO in Multiple Myeloma</a>\n      • 10/12 : <a href=\"https://www.marketscreener.com/news/pfizer-keeps-quarterly-dividend-at-0-43-per-share-payable-march-5-2027-to-shareholders-of-record-ce7850d8da8ef220\">Pfizer Declares Quarterly Dividend of $0.43 Per Share</a>\n\n<b>Je passe cet achat ?</b> Réponds avant l'ouverture (15h30).",
       "message_id": null,
       "test": false
