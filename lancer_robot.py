@@ -10,6 +10,10 @@
     python lancer_robot.py etat        # envoie l'état du portefeuille sur Telegram
     python lancer_robot.py stop        # urgence : annule les ordres, vend tout, met le robot en pause
 
+Mode automatique (robot/config.json) : avec "achats_automatiques": true, les achats partent sans demander
+d'accord ; avec "recap_jours": 14, un seul récap toutes les 2 semaines remplace les messages de chaque jour
+(les alertes importantes, elles, arrivent toujours).
+
 Commandes Telegram (lues à chaque passage du robot) :
     /etat  /stop  /reprendre  /aide   et les boutons Oui / Non sous chaque proposition d'achat
 """
@@ -48,6 +52,13 @@ AIDE = ("<b>Comment ça marche</b>\n"
         "• Le soir vers 22h30, bilan de la journée.\n\n"
         "<b>Commandes</b> : /etat (portefeuille), /stop (tout vendre et mettre en pause), "
         "/reprendre, /aide")
+AIDE_AUTO = ("<b>Comment ça marche</b>\n"
+             "• Chaque matin de bourse, le robot passe seul ses achats, ses ventes et ses stops de sécurité, "
+             "sans te demander ton accord. Exécution à l'ouverture de Wall Street (15h30).\n"
+             "• Tu reçois un récap toutes les 2 semaines. Entre deux, il ne t'écrit qu'en cas de problème "
+             "(panne, ordre refusé, arrêt de sécurité).\n\n"
+             "<b>Commandes</b> : /etat (portefeuille), /stop (tout vendre et mettre en pause), "
+             "/reprendre, /aide")
 
 
 # ---------------------------------------------------------------- fichiers
@@ -149,17 +160,31 @@ class Robot:
         self.tg = Telegram(chat_id=self.config.get("chat_id"))
         self.stats = lire_json(STATS, {}).get("poches", {})
         self.etat.setdefault("propositions", [])
-        self.messages = []
+        self.messages = self.etat.pop("messages_en_attente", [])    # pas partis la dernière fois
         self.a_proposer = []     # propositions à envoyer, chacune avec ses boutons
+        self.auto = bool(self.config.get("achats_automatiques"))
+        self.recap_jours = self.config.get("recap_jours")
 
     def dire(self, texte):
         self.messages.append(texte)
 
+    def dire_routine(self, texte):
+        """Les nouvelles du quotidien : seulement dans le journal GitHub quand un récap périodique est prévu."""
+        if self.recap_jours:
+            print("--- routine (non envoyé) ---\n" + texte)
+        else:
+            self.dire(texte)
+
     def envoyer(self):
         if self.messages:
             print("--- message Telegram ---\n" + "\n\n".join(self.messages))
-            self.tg.envoyer("\n\n".join(self.messages))
-            self.messages = []
+            try:
+                self.tg.envoyer("\n\n".join(self.messages))
+                self.messages = []
+            except Exception as exc:      # une panne de Telegram ne doit pas arrêter le trading : on renverra
+                print("message non envoyé, gardé pour plus tard : %s" % exc)
+                if "can't parse" in str(exc):
+                    self.messages = [echapper(m) for m in self.messages]
         for prop in self.a_proposer:
             print("--- proposition %s ---\n%s" % (prop["id"], prop["texte"]))
             prop["message_id"] = self.tg.envoyer(prop["texte"], boutons=[("✅ Oui", "oui:" + prop["id"]),
@@ -167,6 +192,9 @@ class Robot:
         self.a_proposer = []
 
     def sauver(self):
+        self.etat.pop("messages_en_attente", None)
+        if self.messages:
+            self.etat["messages_en_attente"] = list(self.messages)
         ecrire_json(ETAT, self.etat)
         ecrire_json(CONFIG, self.config)
 
@@ -182,7 +210,12 @@ class Robot:
     # -- Telegram : commandes et réponses Oui / Non
     def lire_commandes(self, attente=0):
         chat = self.config.get("chat_id")
-        evts, self.etat["decalage_telegram"] = self.tg.evenements(self.etat.get("decalage_telegram", 0), attente)
+        try:
+            evts, self.etat["decalage_telegram"] = self.tg.evenements(self.etat.get("decalage_telegram", 0), attente)
+        except Exception as exc:          # Telegram injoignable : le robot continue, il relira au prochain tour
+            print("lecture de Telegram : %s" % exc)
+            time.sleep(min(attente, 20))
+            return 0
         for e in evts:
             if not chat or e["chat"] != chat:
                 continue                      # on n'obéit qu'à ta conversation
@@ -214,14 +247,29 @@ class Robot:
             elif c == "/etat":
                 self.dire(self.texte_etat())
             elif c in ("/aide", "/start", "/help"):
-                self.dire(AIDE)
+                self.dire(AIDE_AUTO if self.auto else AIDE)
         return len(evts)
 
-    def repondre_proposition(self, pid, accord, callback=None):
+    def accepter_en_attente(self, jour):
+        """Mode automatique : les propositions d'achat du jour encore sans réponse sont acceptées d'office."""
+        if self.alpaca.horloge()["is_open"]:
+            return
+        for p in list(self.etat["propositions"]):
+            if p["statut"] != "en_attente" or p.get("genre") == "vente" or p.get("test") or p["jour"] != str(jour):
+                continue
+            try:
+                self.repondre_proposition(p["id"], True, muet=True)
+            except Exception as exc:
+                p["statut"] = "expiree"
+                self.dire("⚠️ Achat non passé sur %s : %s" % (p["symbole"], echapper(str(exc)[:200])))
+
+    def repondre_proposition(self, pid, accord, callback=None, muet=False):
         prop = next((p for p in self.etat["propositions"] if p["id"] == pid), None)
 
         def info(t):
-            if callback:
+            if muet:
+                print("proposition %s : %s" % (pid, t))
+            elif callback:
                 self.tg.repondre_bouton(callback, t)
             else:
                 self.dire(t)
@@ -317,7 +365,7 @@ class Robot:
                     if stop:
                         ligne += "\n   🛑 Stop de sécurité %s (%s, soit %s au pire au prix du stop)" % (
                             dollars(stop), pct(stop / prix - 1), dollars((stop - prix) * rempli, True))
-                    self.dire(ligne)
+                    self.dire_routine(ligne)
                 else:
                     raison = "stop de sécurité touché" if genre == "stop" else o.get("raison", "")
                     self.enregistrer_vente(o, rempli, prix, quand, raison)
@@ -344,7 +392,7 @@ class Robot:
         pos["qte"] -= qte
         if pos["qte"] <= 1e-6:
             self.etat["positions"].remove(pos)
-        self.dire("%s <b>Vente exécutée</b> [%s] %s %s à %s : %s (%s), %s" % (
+        self.dire_routine("%s <b>Vente exécutée</b> [%s] %s %s à %s : %s (%s), %s" % (
             "🟢" if pnl >= 0 else "🔴", o["poche"], qte_txt(qte), avec_nom(o["symbole"]), dollars(prix),
             dollars(pnl, True), pct(r), raison))
 
@@ -442,7 +490,7 @@ class Robot:
             print("Déjà passé ce matin.")
             return
         if horloge["is_open"] and not force and not retard:
-            self.dire("⏰ Passage du matin trop tard : la bourse est déjà ouverte. Aucun ordre aujourd'hui "
+            self.dire_routine("⏰ Passage du matin trop tard : la bourse est déjà ouverte. Aucun ordre aujourd'hui "
                       "(les ordres doivent partir à l'ouverture, comme dans le backtest).")
             return
         compte = self.alpaca.compte()
@@ -459,7 +507,7 @@ class Robot:
                                    "spy": float(spy["close"].iloc[-1]) if spy is not None else None}
         self.etat["dernier_matin"] = str(jour)
         if self.etat.get("pause"):
-            self.dire("⏸️ Robot en pause : aucun nouvel ordre aujourd'hui. /reprendre pour relancer.")
+            self.dire_routine("⏸️ Robot en pause : aucun nouvel ordre aujourd'hui. /reprendre pour relancer.")
             return
         if not self.verifier_perte_totale(equity):
             return
@@ -491,11 +539,26 @@ class Robot:
             for s_, montant, prix, raison, atr in achats:
                 achats_prevus.append((poche, s_, montant, prix, raison, atr))
         cash = float(compte["cash"]) * 0.98
+        achats_txt = []
+        if self.auto and achats_prevus and not retard and not force and self.alpaca.horloge()["is_open"]:
+            retard = True          # la bourse a ouvert pendant les calculs : plus d'achat aujourd'hui
+        if retard and achats_prevus:
+            suivi = self.suivi_recap(jour, equity)
+            suivi["retards"] = suivi.get("retards", 0) + 1
         for poche, s_, montant, prix, raison, atr in ([] if retard else achats_prevus):
             montant = round(min(montant, cash), 2)
             if montant < 1:
                 continue
-            self.proposer(poche, s_, montant, prix, raison, atr, jour)
+            if self.auto:
+                try:
+                    self.envoyer_ordre(poche["nom"], s_, "buy", raison, jour, "achat", montant=montant, atr=atr)
+                except Exception as exc:
+                    self.dire("⚠️ Achat non passé sur %s : %s" % (s_, echapper(str(exc)[:200])))
+                    continue
+                achats_txt.append("🟢 [%s] <b>Acheter %s de %s</b> : %s" % (
+                    poche["nom"], dollars(montant), avec_nom(s_), raison))
+            else:
+                self.proposer(poche, s_, montant, prix, raison, atr, jour)
             cash -= montant
         # stops de sécurité du jour pour les positions gardées (un ordre stop ne vaut que pour la journée)
         stops_txt = []
@@ -507,7 +570,7 @@ class Robot:
                                    qte=p["qte"], stop=p["stop"])
                 stops_txt.append("%s %s" % (p["symbole"], dollars(p["stop"])))
             except Exception as exc:
-                self.dire("⚠️ Stop de sécurité non posé sur %s : %s" % (p["symbole"], str(exc)[:200]))
+                self.dire("⚠️ Stop de sécurité non posé sur %s : %s" % (p["symbole"], echapper(str(exc)[:200])))
         lignes = ["☀️ <b>Le point du %s</b>" % jour.strftime("%d/%m"), "Capital : %s" % dollars(equity)]
         if retard:
             lignes.insert(1, "⏰ <b>Passage en retard</b> : GitHub n'a pas lancé le robot avant l'ouverture. Je "
@@ -517,16 +580,18 @@ class Robot:
             lignes.append("<b>Ventes automatiques</b> (%s) :\n" % ("exécution maintenant, au prix du marché" if retard
                                                                     else "exécution à l'ouverture, 15h30")
                           + "\n".join(ventes_txt))
+        if achats_txt:
+            lignes.append("<b>Achats automatiques</b> (exécution à l'ouverture, 15h30) :\n" + "\n".join(achats_txt))
         if self.a_proposer:
             lignes.append("👇 <b>%d proposition(s) d'achat</b> dans les messages suivants : réponds ✅ Oui ou "
                           "❌ Non avant 15h30." % len(self.a_proposer))
-        if not ventes_txt and not self.a_proposer and not retard:
+        if not ventes_txt and not achats_txt and not self.a_proposer and not retard:
             lignes.append("Aucun signal aujourd'hui : on ne touche à rien.")
         if stops_txt:
             lignes.append("🛑 Stops de sécurité en place : " + ", ".join(stops_txt))
         if manquants:
             lignes.append("<i>Cours manquants ou pas à jour, ignorés : %s</i>" % ", ".join(manquants))
-        self.dire("\n\n".join(lignes))
+        self.dire_routine("\n\n".join(lignes))
 
     def validation(self, attente=0):
         """Lit tes Oui / Non. Avec `attente`, écoute Telegram pendant ce nombre de secondes."""
@@ -561,6 +626,12 @@ class Robot:
                 self.matin()
             self.envoyer()
             self.sauver()
+        if self.recap_jours:
+            self.suivi_recap(jour)
+        if self.auto:
+            self.accepter_en_attente(jour)
+            self.envoyer()
+            self.sauver()
         derniere_verif = 0
         ouverte_vue = horloge["is_open"]
         self.relais = True                   # vrai tant que la journée n'est pas terminée
@@ -589,7 +660,7 @@ class Robot:
         """En séance : si une position a pris +10 %, +15 %, +20 %... je te demande si tu veux vendre.
         Une seule demande par palier ; si tu dis non, je te redemande au palier suivant."""
         paliers = sorted(self.config.get("paliers_alerte_vente_pct") or [])
-        if not paliers:
+        if not paliers or self.auto:      # en automatique, pas de question : la règle de sortie décide
             return
         en_vente = {(o["poche"], o["symbole"]) for o in self.etat["ordres"] if o["cote"] == "sell"
                     and o.get("genre") != "stop"}
@@ -693,8 +764,56 @@ class Robot:
         sessions = self.sessions(jour - datetime.timedelta(days=5), jour)
         if jour not in sessions:
             return
+        if not self.recap_jours:
+            self.dire(self.texte_etat(titre="🌙 <b>Bilan du %s</b>" % jour.strftime("%d/%m")))
+        else:
+            debut = datetime.date.fromisoformat(self.suivi_recap(jour)["debut"])
+            if (jour - debut).days + 1 >= self.recap_jours:
+                self.dire(self.texte_recap(debut, jour))
+                self.etat["recap"] = None
+                self.suivi_recap(jour + datetime.timedelta(days=1))
+            else:
+                self.dire_routine(self.texte_etat(titre="🌙 <b>Bilan du %s</b>" % jour.strftime("%d/%m")))
         self.etat["dernier_soir"] = str(jour)
-        self.dire(self.texte_etat(titre="🌙 <b>Bilan du %s</b>" % jour.strftime("%d/%m")))
+
+    # -- le récap périodique
+    def suivi_recap(self, jour, equity=None):
+        """Le point de départ du récap en cours : date (comprise), capital et S&P 500 à ce moment-là."""
+        if not self.etat.get("recap"):
+            spy = cours(["SPY"], 15).get("SPY")
+            self.etat["recap"] = {"debut": str(jour),
+                                  "equity": equity if equity is not None else float(self.alpaca.compte()["equity"]),
+                                  "spy": float(spy["close"].iloc[-1]) if spy is not None else None, "retards": 0}
+        return self.etat["recap"]
+
+    def texte_recap(self, debut, jour):
+        suivi = self.etat["recap"]
+        eq = float(self.alpaca.compte()["equity"])
+        ligne = "Sur la période : <b>%s</b> (%s)" % (pct(eq / suivi["equity"] - 1), dollars(eq - suivi["equity"], True))
+        spy = cours(["SPY"], 15).get("SPY")
+        if spy is not None and suivi.get("spy"):
+            ligne += " | S&amp;P 500 : %s" % pct(float(spy["close"].iloc[-1]) / suivi["spy"] - 1)
+        lignes = [ligne]
+        fermes = []
+        if os.path.exists(JOURNAL):
+            j = pd.read_csv(JOURNAL)
+            achetes = int((j["date_entree"] >= str(debut)).sum())
+            fermes = list(j[j["date_sortie"] >= str(debut)].itertuples())
+        else:
+            achetes = 0
+        achetes += sum(1 for p in self.etat["positions"] if p["date_entree"] >= str(debut))
+        lignes.append("Achats : %d. Ventes : %d, dont %d gagnante(s), total %s" % (
+            achetes, len(fermes), sum(1 for t in fermes if t.pnl > 0), dollars(sum(t.pnl for t in fermes), True)))
+        fermes.sort(key=lambda t: t.pnl, reverse=True)
+        montres = fermes if len(fermes) <= 20 else fermes[:10] + fermes[-10:]
+        lignes += ["%s %s : %s (%s), %s" % ("🟢" if t.pnl >= 0 else "🔴", avec_nom(t.symbole), dollars(t.pnl, True),
+                                            pct(t.rendement), t.raison_sortie) for t in montres]
+        if len(montres) < len(fermes):
+            lignes.append("(les 10 meilleures et les 10 moins bonnes, sur %d)" % len(fermes))
+        if suivi.get("retards"):
+            lignes.append("⏰ %d jour(s) où le robot est parti trop tard pour acheter." % suivi["retards"])
+        titre = "📬 <b>Récap du %s au %s</b>" % (debut.strftime("%d/%m"), jour.strftime("%d/%m"))
+        return titre + "\n" + "\n".join(lignes) + "\n\n" + self.texte_etat()
 
     def texte_etat(self, titre="📊 <b>État du portefeuille</b>"):
         c = self.alpaca.compte()
@@ -785,7 +904,7 @@ def main(argv=None):
             robot.stop("arrêt d'urgence lancé depuis GitHub")
     except Exception as exc:
         traceback.print_exc()
-        robot.dire("❗ <b>Erreur du robot</b> (%s) : %s" % (a.mode, str(exc)[:300]))
+        robot.dire("❗ <b>Erreur du robot</b> (%s) : %s" % (a.mode, echapper(str(exc)[:300])))
         try:
             robot.envoyer()
         finally:

@@ -2,9 +2,13 @@
 
 import json
 import os
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
+
+
+PAUSES = (2, 5, 15)     # secondes entre deux essais quand la connexion est coupée
 
 
 class Telegram:
@@ -17,14 +21,22 @@ class Telegram:
     def _appel(self, methode, params):
         url = "https://api.telegram.org/bot%s/%s" % (self.jeton, methode)
         req = urllib.request.Request(url, data=urllib.parse.urlencode(params).encode())
-        try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                rep = json.loads(r.read().decode())
-        except urllib.error.HTTPError as e:      # Telegram renvoie 400 avec une description lisible
+        for pause in PAUSES + (None,):
             try:
-                rep = json.loads(e.read().decode())
-            except Exception:
-                rep = {"ok": False, "description": "HTTP %s" % e.code}
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    rep = json.loads(r.read().decode())
+                break
+            except urllib.error.HTTPError as e:      # Telegram renvoie 400 avec une description lisible
+                try:
+                    rep = json.loads(e.read().decode())
+                except Exception:
+                    rep = {"ok": False, "description": "HTTP %s" % e.code}
+                break
+            except OSError as e:                     # connexion coupée : on réessaie
+                if pause is None:
+                    raise
+                print("Telegram %s : %s, nouvel essai dans %d s" % (methode, e, pause))
+                time.sleep(pause)
         if not rep.get("ok"):
             raise RuntimeError("Telegram %s : %s" % (methode, rep.get("description")))
         return rep["result"]

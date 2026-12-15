@@ -1,5 +1,7 @@
 {
   "chat_id": 1486403673,
+  "achats_automatiques": true,
+  "recap_jours": 14,
   "poches": [
     {
       "nom": "cassure",

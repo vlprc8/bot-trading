@@ -2,12 +2,16 @@
 
 import json
 import os
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 
 URL_FICTIF = "https://paper-api.alpaca.markets/v2"
 URL_DONNEES = "https://data.alpaca.markets"     # cours et actualités (gratuits, flux IEX)
+
+
+PAUSES = (2, 5, 15)     # secondes entre deux essais quand la connexion est coupée
 
 
 class AlpacaErreur(Exception):
@@ -37,12 +41,19 @@ class Alpaca:
         req = urllib.request.Request(url, data=donnees, method=methode, headers={
             "APCA-API-KEY-ID": self.cle, "APCA-API-SECRET-KEY": self.secret,
             "Content-Type": "application/json", "Accept": "application/json"})
-        try:
-            with urllib.request.urlopen(req, timeout=30) as r:
-                texte = r.read().decode()
-                return json.loads(texte) if texte else None
-        except urllib.error.HTTPError as e:
-            raise AlpacaErreur("%s %s -> HTTP %s : %s" % (methode, chemin, e.code, e.read().decode()[:300]))
+        # seules les lectures sont réessayées : un ordre ne doit jamais risquer de partir deux fois
+        for pause in (PAUSES if methode == "GET" else ()) + (None,):
+            try:
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    texte = r.read().decode()
+                    return json.loads(texte) if texte else None
+            except urllib.error.HTTPError as e:
+                raise AlpacaErreur("%s %s -> HTTP %s : %s" % (methode, chemin, e.code, e.read().decode()[:300]))
+            except OSError as e:
+                if pause is None:
+                    raise
+                print("Alpaca %s : %s, nouvel essai dans %d s" % (chemin, e, pause))
+                time.sleep(pause)
 
     def derniers_prix(self, symboles):
         """{symbole: dernier prix échangé} en direct (flux gratuit IEX)."""

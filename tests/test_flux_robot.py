@@ -93,7 +93,9 @@ class FauxTelegram:
         return evts, decalage + len(evts)
 
 
-class Flux(unittest.TestCase):
+class Base(unittest.TestCase):
+    reglages = {"achats_automatiques": False, "recap_jours": None}
+
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
         self.anciens = {k: getattr(lancer_robot, k) for k in ("CONFIG", "ETAT", "JOURNAL", "cours", "Alpaca", "Telegram",
@@ -102,6 +104,7 @@ class Flux(unittest.TestCase):
         config["poches"] = [p for p in config["poches"] if p["nom"] == "tournant"]
         config["poches"][0]["part"] = 1.0
         config["chat_id"] = 42
+        config.update(self.reglages)
         lancer_robot.CONFIG = os.path.join(self.tmp, "config.json")
         lancer_robot.ETAT = os.path.join(self.tmp, "etat.json")
         lancer_robot.JOURNAL = os.path.join(self.tmp, "journal.csv")
@@ -125,6 +128,8 @@ class Flux(unittest.TestCase):
         r.sauver()
         return r
 
+
+class Flux(Base):
     def proposition_du_matin(self):
         # 29/06/2026 = avant-dernière séance de juin : la poche « tournant » PROPOSE d'acheter SPY
         self.passage("matin", "2026-06-29T03:00:00-04:00")
@@ -271,6 +276,121 @@ class Flux(unittest.TestCase):
         self.assertEqual(self.alpaca.ordres, {})          # aucun achat proposé ni passé
         self.assertIn("Passage en retard", self.tg.envoyes[-1])
         self.assertIn("1 signal", self.tg.envoyes[-1])
+
+
+class Automatique(Base):
+    """Achats sans accord, et un seul récap toutes les 2 semaines."""
+    reglages = {"achats_automatiques": True, "recap_jours": 14}
+
+    def etat(self):
+        return json.load(open(lancer_robot.ETAT))
+
+    def test_achat_sans_accord_et_sans_message(self):
+        self.passage("matin", "2026-06-29T03:00:00-04:00")
+        self.assertEqual([(o["cote"], o["montant"]) for o in self.alpaca.ordres.values()], [("buy", 980.0)])
+        self.assertEqual((self.tg.envoyes, self.tg.boutons), ([], {}))
+        self.alpaca.remplir("o1", 100.0, "2026-06-29T09:30:05-04:00")
+        self.passage("soir", "2026-06-29T17:30:00-04:00")
+        self.assertLess(self.etat()["positions"][0]["stop"], 100.0)
+        self.passage("matin", "2026-06-30T03:00:00-04:00")
+        self.assertEqual(len([o for o in self.alpaca.ordres.values() if o["stop"]]), 1)   # stop toujours posé
+        # +21 % : aucune question, aucune vente, la règle de sortie décide
+        self.alpaca.prix_direct = 121.0
+        r = lancer_robot.Robot()
+        r.surveiller_hausse(pd.Timestamp("2026-06-30").date())
+        self.assertEqual(r.a_proposer, [])
+        self.assertEqual(self.tg.envoyes, [])
+
+    def test_recap_toutes_les_deux_semaines(self):
+        self.passage("matin", "2026-06-29T03:00:00-04:00")
+        self.alpaca.remplir("o1", 100.0, "2026-06-29T09:30:05-04:00")
+        for j in pd.bdate_range("2026-06-29", "2026-07-10"):
+            self.passage("soir", "%sT17:30:00-04:00" % j.date())
+        self.assertEqual(self.tg.envoyes, [])
+        lancer_robot.ajouter_journal({"date_sortie": "2026-07-13", "poche": "tournant", "symbole": "SPY", "qte": 9.8,
+                                      "date_entree": "2026-06-29", "prix_entree": 100, "prix_sortie": 103,
+                                      "pnl": 29.4, "rendement": 0.03, "raison_sortie": "fin"})
+        self.alpaca.equity = 1030.0
+        self.passage("soir", "2026-07-13T17:30:00-04:00")       # 15e jour (le 14e est un dimanche)
+        self.assertEqual(len(self.tg.envoyes), 1)
+        for attendu in ("Récap du 29/06 au 13/07", "+3,00 %", "+30,00 $", "Ventes : 1, dont 1 gagnante", "Capital"):
+            self.assertIn(attendu, self.tg.envoyes[0])
+        for j in pd.bdate_range("2026-07-14", "2026-07-24"):
+            self.passage("soir", "%sT17:30:00-04:00" % j.date())
+        self.assertEqual(len(self.tg.envoyes), 1)
+        self.passage("soir", "2026-07-27T17:30:00-04:00")
+        self.assertEqual(len(self.tg.envoyes), 2)
+        self.assertIn("Récap du 14/07 au 27/07", self.tg.envoyes[1])
+
+    def test_propositions_en_attente_acceptees_avant_l_ouverture_seulement(self):
+        for ouvert, refusee, attendu in ((False, False, 1), (True, False, 0), (False, True, 0)):
+            self.alpaca.ordres, self.alpaca.ouvert = {}, False
+            self.alpaca.maintenant = "2026-06-29T03:00:00-04:00"
+            r = lancer_robot.Robot()
+            r.auto, r.etat = False, lancer_robot.etat_vide()
+            r.matin()
+            self.assertEqual(self.alpaca.ordres, {})
+            if refusee:
+                r.etat["propositions"][0]["statut"] = "refusee"
+            self.alpaca.ouvert = ouvert
+            r.accepter_en_attente(pd.Timestamp("2026-06-29").date())
+            self.assertEqual(len(self.alpaca.ordres), attendu)
+
+    def test_achat_refuse_par_alpaca_alerte_sans_planter(self):
+        def refuser(*a, **k):
+            raise RuntimeError("HTTP 403 <refus>")
+        self.alpaca.passer_ordre = refuser
+        self.passage("matin", "2026-06-29T03:00:00-04:00")
+        self.assertIn("Achat non passé sur SPY : HTTP 403 &lt;refus&gt;", self.tg.envoyes[-1])
+
+    def test_garde_fous_toujours_actifs(self):
+        self.alpaca.equity = 100000.0
+        self.passage("matin", "2026-06-29T03:00:00-04:00")
+        self.assertEqual(self.alpaca.ordres, {})
+        self.assertIn("pas le compte à 1 000 $", self.tg.envoyes[-1])
+        etat = lancer_robot.etat_vide()
+        etat["depart"] = {"date": "2026-06-01", "equity": 1000.0, "spy": None}
+        json.dump(etat, open(lancer_robot.ETAT, "w"))
+        self.alpaca.equity = 840.0
+        self.passage("matin", "2026-06-29T03:00:00-04:00")
+        self.assertEqual(self.alpaca.ordres, {})
+        self.assertTrue(self.etat()["pause"])
+        self.assertIn("Robot en pause", self.tg.envoyes[-1])
+
+    def test_panne_de_telegram_ne_bloque_pas_le_trading_et_le_message_repart(self):
+        envoyer, evenements = self.tg.envoyer, self.tg.evenements
+
+        def panne(*a, **k):
+            raise ConnectionResetError(104, "Connection reset by peer")
+        self.tg.envoyer = self.tg.evenements = panne
+        r = self.passage("matin", "2026-06-29T03:00:00-04:00")
+        self.assertEqual(len(self.alpaca.ordres), 1)
+        r.dire("alerte")
+        r.envoyer()
+        r.sauver()
+        self.assertEqual(self.etat()["messages_en_attente"], ["alerte"])
+        self.tg.envoyer, self.tg.evenements = envoyer, evenements
+        self.passage("validation", "2026-06-29T04:00:00-04:00")
+        self.assertEqual(self.tg.envoyes, ["alerte"])
+        self.assertNotIn("messages_en_attente", self.etat())
+
+
+class Reseau(unittest.TestCase):
+    def test_telegram_reessaie_et_alpaca_ne_double_jamais_un_ordre(self):
+        import io
+        from unittest import mock
+        from robot import alpaca, telegram
+        coupure = telegram.urllib.error.URLError(ConnectionResetError(104, "reset"))
+        with mock.patch("time.sleep"), mock.patch("urllib.request.urlopen") as ouvrir:
+            ouvrir.side_effect = [coupure, coupure, io.BytesIO(b'{"ok": true, "result": {"message_id": 7}}')]
+            self.assertEqual(telegram.Telegram("j", 1).envoyer("x"), 7)
+            ouvrir.side_effect = [coupure, io.BytesIO(b'{"is_open": false}')]
+            self.assertEqual(alpaca.Alpaca("k", "s").horloge(), {"is_open": False})
+            ouvrir.reset_mock()
+            ouvrir.side_effect = coupure
+            with self.assertRaises(OSError):
+                alpaca.Alpaca("k", "s").passer_ordre("SPY", "buy", "r", montant=5)
+            self.assertEqual(ouvrir.call_count, 1)
 
 
 if __name__ == "__main__":

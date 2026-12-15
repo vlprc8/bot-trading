@@ -38,6 +38,11 @@ refus de trader si le compte relié dépasse 10 000 $ (mauvais compte), aucun or
 de 15 000 $, jamais d'achat et de vente le même jour, pause automatique et vente de tout si le capital perd 15 %
 depuis le départ, aucun ordre si le passage du matin arrive après l'ouverture.
 
+**Mode automatique** (`robot/config.json`) : `"achats_automatiques": true` passe les achats sans demander
+d'accord (mettre `false` pour revenir aux boutons Oui / Non) ; `"recap_jours": 14` envoie un seul récap
+toutes les 2 semaines au lieu des messages de chaque jour (mettre `null` pour revenir au quotidien). Les
+alertes importantes (panne, ordre refusé, arrêt de sécurité) arrivent toujours.
+
 **Commandes Telegram** (lues au passage suivant) : `/etat`, `/stop`, `/reprendre`, `/aide`.
 **Urgence** depuis GitHub (même sur téléphone) : Actions > Robot > Run workflow > `stop`.
 
