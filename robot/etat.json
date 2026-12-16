@@ -34,7 +34,7 @@
   ],
   "ordres": [],
   "dernier_matin": "2026-12-14",
-  "dernier_soir": "2026-12-14",
+  "dernier_soir": "2026-12-15",
   "propositions": [
     {
       "id": "1117-1",
@@ -861,5 +861,11 @@
       "message_id": null,
       "test": false
     }
-  ]
+  ],
+  "recap": {
+    "debut": "2026-12-15",
+    "equity": 984.32,
+    "spy": 697.4299926757812,
+    "retards": 0
+  }
 }
