@@ -32,8 +32,45 @@
       "stop": 105.75
     }
   ],
-  "ordres": [],
-  "dernier_matin": "2026-12-14",
+  "ordres": [
+    {
+      "id": "c36a864a-8acb-4b93-9df4-9b1c4d1e0463",
+      "poche": "rebond",
+      "symbole": "SBUX",
+      "cote": "sell",
+      "genre": "stop",
+      "qte": 0.612601664,
+      "montant": null,
+      "atr": null,
+      "raison": "stop de sécurité",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "9255615f-df27-40c6-9424-1ad53a627b6b",
+      "poche": "cassure",
+      "symbole": "GE",
+      "cote": "sell",
+      "genre": "stop",
+      "qte": 0.197507751,
+      "montant": null,
+      "atr": null,
+      "raison": "stop de sécurité",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "51eebab3-c87d-4285-861f-bc93d1683fbc",
+      "poche": "cassure",
+      "symbole": "CSCO",
+      "cote": "sell",
+      "genre": "stop",
+      "qte": 0.563794255,
+      "montant": null,
+      "atr": null,
+      "raison": "stop de sécurité",
+      "date": "2026-12-16"
+    }
+  ],
+  "dernier_matin": "2026-12-16",
   "dernier_soir": "2026-12-15",
   "propositions": [
     {
