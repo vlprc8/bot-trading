@@ -34,31 +34,91 @@
   ],
   "ordres": [
     {
-      "id": "c36a864a-8acb-4b93-9df4-9b1c4d1e0463",
-      "poche": "rebond",
-      "symbole": "SBUX",
-      "cote": "sell",
-      "genre": "stop",
-      "qte": 0.612601664,
-      "montant": null,
-      "atr": null,
-      "raison": "stop de sécurité",
-      "date": "2026-12-16"
-    },
-    {
-      "id": "9255615f-df27-40c6-9424-1ad53a627b6b",
+      "id": "5138289f-8380-4587-b137-dc89b99742b9",
       "poche": "cassure",
       "symbole": "GE",
       "cote": "sell",
-      "genre": "stop",
+      "genre": "vente",
       "qte": 0.197507751,
       "montant": null,
       "atr": null,
-      "raison": "stop de sécurité",
-      "date": "2026-12-16"
+      "raison": "signal de sortie de cassure_courte",
+      "date": "2026-12-17"
     },
     {
-      "id": "51eebab3-c87d-4285-861f-bc93d1683fbc",
+      "id": "1997c3c0-9fb9-409b-9156-528b57d8d1d2",
+      "poche": "rebond",
+      "symbole": "SBUX",
+      "cote": "sell",
+      "genre": "vente",
+      "qte": 0.612601664,
+      "montant": null,
+      "atr": null,
+      "raison": "durée max atteinte (5 séances)",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "5cb431bb-6562-4580-babb-7854b478c9de",
+      "poche": "rebond",
+      "symbole": "WMT",
+      "cote": "buy",
+      "genre": "achat",
+      "qte": null,
+      "montant": 64.86,
+      "atr": 2.520674592400123,
+      "raison": "signal d'entrée de rebond_court",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "6b61bffa-3e60-4575-8203-bd4dc8a51095",
+      "poche": "rebond",
+      "symbole": "MRK",
+      "cote": "buy",
+      "genre": "achat",
+      "qte": null,
+      "montant": 64.86,
+      "atr": 3.050027442673344,
+      "raison": "signal d'entrée de rebond_court",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "2616f651-1ecf-4dcb-9ac9-8e5bbe4118cd",
+      "poche": "rebond",
+      "symbole": "AAPL",
+      "cote": "buy",
+      "genre": "achat",
+      "qte": null,
+      "montant": 64.86,
+      "atr": 6.331431797572544,
+      "raison": "signal d'entrée de rebond_court",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "9e6f204c-42db-4598-b0c0-ed0dc141915f",
+      "poche": "rebond",
+      "symbole": "HD",
+      "cote": "buy",
+      "genre": "achat",
+      "qte": null,
+      "montant": 64.86,
+      "atr": 7.204718266665411,
+      "raison": "signal d'entrée de rebond_court",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "67a61491-e9c8-47b9-ae88-a33d443a55c2",
+      "poche": "rebond",
+      "symbole": "LLY",
+      "cote": "buy",
+      "genre": "achat",
+      "qte": null,
+      "montant": 64.86,
+      "atr": 34.15214320591518,
+      "raison": "signal d'entrée de rebond_court",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "a6b727f4-ae16-4dc6-a9a0-731474f37bd5",
       "poche": "cassure",
       "symbole": "CSCO",
       "cote": "sell",
@@ -67,10 +127,10 @@
       "montant": null,
       "atr": null,
       "raison": "stop de sécurité",
-      "date": "2026-12-16"
+      "date": "2026-12-17"
     }
   ],
-  "dernier_matin": "2026-12-16",
+  "dernier_matin": "2026-12-17",
   "dernier_soir": "2026-12-16",
   "propositions": [
     {
